@@ -1,8 +1,10 @@
 BAI TAP LON INT1401 - DT10 - KIEM THU AESHOP (NHOM WEB_SELENIUM)
 ============================================
 
-TRUOC KHI NOP: dien ho ten + MSSV cua 4 thanh vien vao tab 02_ThongTinNhom
-trong workbook va trang bia 2 file Word.
+THANH VIEN: TV1 Nguyen Tat Cuong A51636, TV2 Le Anh Duc A46991,
+TV3 Nguyen Duc Toan A51543, TV4 Nguyen Huu Huy A51522.
+Jira: https://ngductoan125.atlassian.net/jira/software/projects/SCRUM/boards/1
+GitHub: https://github.com/ngductoan125-cmd/INT1401_DT10_AESHOP
 
 CAU TRUC GOI NOP
   01_Workbook/INT1401_DT10_AESHOP_KiemThu.xlsx  - workbook 17 tab mau cua co

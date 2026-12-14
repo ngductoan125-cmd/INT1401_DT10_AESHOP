@@ -53,14 +53,14 @@ node ..\..\04_TuDongHoa\run_blackbox.js run2 results-run2.json
 
 ## Liên kết nộp bài
 
-- Jira: (điền link project Jira của nhóm)
-- GitHub: (repo này, để public)
+- Jira: https://ngductoan125.atlassian.net/jira/software/projects/SCRUM/boards/1
+- GitHub: https://github.com/ngductoan125-cmd/INT1401_DT10_AESHOP
 
 ## Thành viên
 
 | Thành viên | Họ tên | MSSV | Cụm phụ trách |
 |---|---|---|---|
-| TV1 | | | Tài khoản & OTP |
-| TV2 | | | Giỏ hàng / Đơn hàng / Tồn kho |
-| TV3 | | | Mã giảm giá |
-| TV4 | | | Đánh giá + phi chức năng |
+| TV1 | Nguyễn Tất Cường | A51636 | Tài khoản & OTP |
+| TV2 | Lê Anh Đức | A46991 | Giỏ hàng / Đơn hàng / Tồn kho |
+| TV3 | Nguyễn Đức Toàn | A51543 | Mã giảm giá |
+| TV4 | Nguyễn Hữu Huy | A51522 | Đánh giá + phi chức năng |
