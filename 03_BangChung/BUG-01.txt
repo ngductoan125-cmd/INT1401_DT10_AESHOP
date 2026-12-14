@@ -1,0 +1,10 @@
+BUG-01 - bằng chứng từ TC-07
+Ngày: 12/12/2026
+
+Lượt 1 (Fail):
+gender xyz kỳ vọng HTTP 400, thực tế 201: {"message":"Đã gửi mã OTP về email, vui lòng nhập mã để hoàn tất đăng ký","requiresOtp":true,"purpose":"register","email":"r11@test.local","devMode":true,"user":{"id":2,"email":"r11@test.local","username":"r11_user","ful
+
+Lượt 2 sau sửa (Pass):
+dob 2026-02-31: HTTP 400 - Ngày sinh không hợp lệ; gender xyz: HTTP 400 - Giới tính không hợp lệ
+
+Chi tiết: tab 11_BaoCaoLoi và results-run1/run2.json

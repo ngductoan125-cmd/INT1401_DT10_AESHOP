@@ -1,0 +1,219 @@
+
+> shoestore-cnpm@1.0.0 test
+> jest --coverage
+
+PASS tests/int1401WhiteBox.test.js
+PASS tests/int1401Regression.test.js (5.099 s)
+  ● Console
+
+    console.log
+      [DEV OTP] Mã OTP đăng nhập cho customer@shoestore.vn: 171393 (hết hạn sau 5 phút)
+
+      at Object.log [as sendOtpEmail] (src/services/MailService.js:35:13)
+
+PASS tests/orderRoutes.test.js
+PASS tests/shopFeatures.test.js
+  ● Console
+
+    console.log
+      [DEV OTP] Mã OTP đăng nhập cho customer@shoestore.vn: 763401 (hết hạn sau 5 phút)
+
+      at Object.log [as sendOtpEmail] (src/services/MailService.js:35:13)
+
+    console.log
+      [DEV OTP] Mã OTP đăng nhập cho khach2@shoestore.local: 337048 (hết hạn sau 5 phút)
+
+      at Object.log [as sendOtpEmail] (src/services/MailService.js:35:13)
+
+    console.log
+      [DEV OTP] Mã OTP đăng nhập cho admin@shoestore.vn: 572496 (hết hạn sau 5 phút)
+
+      at Object.log [as sendOtpEmail] (src/services/MailService.js:35:13)
+
+PASS tests/auditV6.test.js (6.699 s)
+  ● Console
+
+    console.log
+      [DEV OTP] Mã OTP đăng nhập cho customer@shoestore.vn: 590465 (hết hạn sau 5 phút)
+
+      at Object.log [as sendOtpEmail] (src/services/MailService.js:35:13)
+
+    console.log
+      [DEV OTP] Mã OTP đăng nhập cho admin@shoestore.vn: 573070 (hết hạn sau 5 phút)
+
+      at Object.log [as sendOtpEmail] (src/services/MailService.js:35:13)
+
+    console.log
+      [DEV OTP] Mã OTP xác thực đăng ký cho xss6@example.com: 165986 (hết hạn sau 5 phút)
+
+      at Object.log [as sendOtpEmail] (src/services/MailService.js:35:13)
+
+    console.log
+      [DEV OTP] Mã OTP xác thực đăng ký cho victim6@example.com: 234020 (hết hạn sau 5 phút)
+
+      at Object.log [as sendOtpEmail] (src/services/MailService.js:35:13)
+
+    console.log
+      [DEV OTP] Mã OTP xác thực đăng ký cho victim6@example.com: 893030 (hết hạn sau 5 phút)
+
+      at Object.log [as sendOtpEmail] (src/services/MailService.js:35:13)
+
+    console.log
+      [DEV OTP] Mã OTP đặt lại mật khẩu cho customer@shoestore.vn: 458135 (hết hạn sau 5 phút)
+
+      at Object.log [as sendOtpEmail] (src/services/MailService.js:35:13)
+
+    console.error
+      forgotPassword OTP issue failed: Vui lòng đợi 60 giây để gửi lại mã
+
+      208 |         await otpService.issue(cleanEmail, 'reset');
+      209 |       } catch (err) {
+    > 210 |         console.error('forgotPassword OTP issue failed:', err.message);
+          |                 ^
+      211 |       }
+      212 |     }
+      213 |     return { email: cleanEmail, purpose: 'reset' };
+
+      at AuthService.error [as forgotPassword] (src/services/AuthService.js:210:17)
+      at AuthController.forgotPassword (src/controllers/AuthController.js:93:22)
+
+    console.log
+      [DEV OTP] Mã OTP đăng nhập cho khach2@shoestore.local: 499910 (hết hạn sau 5 phút)
+
+      at Object.log [as sendOtpEmail] (src/services/MailService.js:35:13)
+
+    console.log
+      [DEV OTP] Mã OTP đăng nhập cho khach2@shoestore.local: 629099 (hết hạn sau 5 phút)
+
+      at Object.log [as sendOtpEmail] (src/services/MailService.js:35:13)
+
+PASS tests/paymentOtp.test.js (11.479 s)
+  ● Console
+
+    console.log
+      [DEV OTP] Mã OTP đăng nhập cho customer@shoestore.vn: 634037 (hết hạn sau 5 phút)
+
+      at Object.log [as sendOtpEmail] (src/services/MailService.js:35:13)
+
+    console.log
+      [DEV OTP] Mã OTP đăng nhập cho admin@shoestore.vn: 956768 (hết hạn sau 5 phút)
+
+      at Object.log [as sendOtpEmail] (src/services/MailService.js:35:13)
+
+    console.log
+      [DEV OTP] Mã OTP xác thực đăng ký cho newuser@example.com: 854969 (hết hạn sau 5 phút)
+
+      at Object.log [as sendOtpEmail] (src/services/MailService.js:35:13)
+
+    console.log
+      [DEV OTP] Mã OTP xác thực đăng ký cho expire@example.com: 925268 (hết hạn sau 5 phút)
+
+      at Object.log [as sendOtpEmail] (src/services/MailService.js:35:13)
+
+    console.log
+      [DEV OTP] Mã OTP xác thực đăng ký cho expire@example.com: 752239 (hết hạn sau 5 phút)
+
+      at Object.log [as sendOtpEmail] (src/services/MailService.js:35:13)
+
+    console.log
+      [DEV OTP] Mã OTP đặt lại mật khẩu cho newuser@example.com: 395368 (hết hạn sau 5 phút)
+
+      at Object.log [as sendOtpEmail] (src/services/MailService.js:35:13)
+
+    console.log
+      [DEV OTP] Mã OTP đăng nhập cho newuser@example.com: 533269 (hết hạn sau 5 phút)
+
+      at Object.log [as sendOtpEmail] (src/services/MailService.js:35:13)
+
+PASS tests/product.test.js
+  ● Console
+
+    console.log
+      [DEV OTP] Mã OTP đăng nhập cho admin@test.com: 148588 (hết hạn sau 5 phút)
+
+      at Object.log [as sendOtpEmail] (src/services/MailService.js:35:13)
+
+    console.log
+      [DEV OTP] Mã OTP đăng nhập cho cust@test.com: 333937 (hết hạn sau 5 phút)
+
+      at Object.log [as sendOtpEmail] (src/services/MailService.js:35:13)
+
+    console.log
+      [DEV OTP] Mã OTP đăng nhập cho admin@test.com: 004752 (hết hạn sau 5 phút)
+
+      at Object.log [as sendOtpEmail] (src/services/MailService.js:35:13)
+
+PASS tests/auth.test.js
+  ● Console
+
+    console.log
+      [DEV OTP] Mã OTP xác thực đăng ký cho alice@example.com: 688712 (hết hạn sau 5 phút)
+
+      at Object.log [as sendOtpEmail] (src/services/MailService.js:35:13)
+
+    console.log
+      [DEV OTP] Mã OTP đăng nhập cho alice@example.com: 451849 (hết hạn sau 5 phút)
+
+      at Object.log [as sendOtpEmail] (src/services/MailService.js:35:13)
+
+    console.log
+      [DEV OTP] Mã OTP đăng nhập cho alice@example.com: 832039 (hết hạn sau 5 phút)
+
+      at Object.log [as sendOtpEmail] (src/services/MailService.js:35:13)
+
+PASS tests/regression.test.js
+  ● Console
+
+    console.log
+      [DEV OTP] Mã OTP đăng nhập cho admin@shoestore.vn: 034858 (hết hạn sau 5 phút)
+
+      at Object.log [as sendOtpEmail] (src/services/MailService.js:35:13)
+
+    console.log
+      [DEV OTP] Mã OTP đăng nhập cho customer@shoestore.vn: 025072 (hết hạn sau 5 phút)
+
+      at Object.log [as sendOtpEmail] (src/services/MailService.js:35:13)
+
+    console.log
+      [DEV OTP] Mã OTP đăng nhập cho customer@shoestore.vn: 193784 (hết hạn sau 5 phút)
+
+      at Object.log [as sendOtpEmail] (src/services/MailService.js:35:13)
+
+PASS tests/security.test.js
+PASS tests/orderService.test.js
+PASS tests/smoke.test.js
+PASS tests/unpaidOrderExpiry.test.js (6.017 s)
+  ● Console
+
+    console.log
+      [DEV OTP] Mã OTP đăng nhập cho customer@shoestore.vn: 308816 (hết hạn sau 5 phút)
+
+      at Object.log [as sendOtpEmail] (src/services/MailService.js:35:13)
+
+-------------------------|---------|----------|---------|---------|-----------------------------------------------------------------------------------------------------------------
+File                     | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s                                                                                               
+-------------------------|---------|----------|---------|---------|-----------------------------------------------------------------------------------------------------------------
+All files                |   83.06 |    68.43 |   90.97 |   86.13 |                                                                                                                 
+ models                  |   98.44 |     63.2 |   90.47 |   98.33 |                                                                                                                 
+  Cart.js                |   91.66 |       50 |   83.33 |      90 | 13                                                                                                              
+  CartItem.js            |     100 |    51.35 |     100 |     100 | 5-20                                                                                                            
+  Order.js               |     100 |    73.75 |     100 |     100 | 14-25,27-34,44                                                                                                  
+  OrderItem.js           |    90.9 |    58.33 |      50 |    90.9 | 18                                                                                                              
+  Product.js             |     100 |       50 |     100 |     100 | 7-13,19-21,29-45,48-71,74                                                                                       
+  ProductVariant.js      |     100 |    66.66 |     100 |     100 | 2                                                                                                               
+  User.js                |     100 |       84 |     100 |     100 | 2,15-17                                                                                                         
+ services                |   80.89 |    69.76 |   91.07 |   84.38 |                                                                                                                 
+  AuthService.js         |   88.15 |     77.6 |     100 |   92.64 | 62,85,97,140-143,155,177,189,247                                                                                
+  MailService.js         |      64 |    43.75 |      80 |   63.63 | 19,30-32,39-59                                                                                                  
+  OrderService.js        |   78.78 |    70.17 |   81.81 |   81.08 | 112,115,143-159,212,245,248,251,329,363,366,388-396,404,417,422,428,437,449-463,477,480,493,505,519,538,541-544 
+  OtpService.js          |   93.22 |    74.28 |     100 |   94.82 | 69-73,92                                                                                                        
+  PaymentService.js      |   85.05 |    71.42 |     100 |      92 | 93-96,119,154                                                                                                   
+  ProductService.js      |   73.38 |    65.56 |     100 |   75.57 | 13,24,27-29,43,50,57,67,72,104,108,112,127,131,134,140,154,178,188-190,201-204,207-210,221,229,240,250          
+  ShopFeaturesService.js |   79.82 |    69.52 |      90 |   84.61 | 123,162,213-216,234-236,245,251,259,267,273,287,298,302,327-357,379,387                                         
+-------------------------|---------|----------|---------|---------|-----------------------------------------------------------------------------------------------------------------
+
+Test Suites: 13 passed, 13 total
+Tests:       111 passed, 111 total
+Snapshots:   0 total
+Time:        17.188 s
+Ran all test suites.

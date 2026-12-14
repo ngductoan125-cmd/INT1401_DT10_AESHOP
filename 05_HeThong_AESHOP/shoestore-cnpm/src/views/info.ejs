@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AESHOP - cửa hàng giày thể thao chính hãng Nike, Adidas, Puma. Miễn phí giao tiêu chuẩn, bảo hành 12 tháng, đổi trả 30 ngày, mã giảm giá cho thành viên.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="AESHOP">
+    <meta property="og:title" content="AESHOP - Giày thể thao chính hãng">
+    <meta property="og:description" content="Giày Nike, Adidas, Puma chính hãng. Miễn phí giao tiêu chuẩn, bảo hành 12 tháng.">
+    <meta property="og:image" content="/assets/img/hero-sneaker.jpg">
+    <link rel="icon" type="image/png" href="/assets/img/logo-mark.png">
+    <title><%= title || 'Thông tin - AESHOP' %></title>
+    <link rel="stylesheet" href="/assets/css/styles.css">
+    <link rel="stylesheet" href="/assets/css/responsive.css">
+    <link rel="stylesheet" href="/assets/font/themify-icons-font/themify-icons/themify-icons.css">
+    <link rel="stylesheet" href="/assets/css/app.css">
+</head>
+<body>
+    <%- include('partials/header') %>
+    <main class="page-wrap"><div class="card">
+        <h1 style="margin-bottom:16px;"><%= heading %></h1>
+        <p style="line-height:1.7;color:#333;"><%= body %></p>
+        <p style="margin-top:24px;"><a class="btn btn-primary" href="/products">Xem sản phẩm</a></p></div>
+    </main>
+    <%- include('partials/footer') %>
+</body>
+</html>

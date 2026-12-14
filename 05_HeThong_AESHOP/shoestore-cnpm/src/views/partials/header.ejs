@@ -1,0 +1,36 @@
+<div id="header">
+    <div class="container-header">
+        <div class="sub-img">
+            <a class="brand" href="/" aria-label="AESHOP - Trang chủ">
+                <span class="brand-name">AESHOP<span class="brand-dot">.</span></span>
+            </a>
+        </div>
+        <ul class="nav-list">
+            <li><a href="/products?brand=NIKE">NIKE</a></li>
+            <li><a href="/products?brand=ADIDAS">ADIDAS</a></li>
+            <li><a href="/products?brand=PUMA">PUMA</a></li>
+            <li><a href="/products">TẤT CẢ</a></li>
+        </ul>
+        <div class="search-icon">
+            <button type="button" id="searchToggle" class="icon-btn" aria-label="Tìm kiếm"><i class="ti-search"></i></button>
+
+            <div id="searchBox" class="search-box" style="display:none;">
+                <input id="searchInput" type="search" placeholder="Tìm sản phẩm, thương hiệu..." autocomplete="off">
+                <div id="searchResults" class="search-results" role="listbox"></div>
+            </div>
+
+            <a href="/profile#wishlist" id="wishlistLink" class="icon-btn" aria-label="Danh sách yêu thích">
+                <i class="ti-heart"></i>
+                <span id="wishlistBadge" class="cart-badge" style="display:none;">0</span>
+            </a>
+            <button type="button" id="cartBtn" class="icon-btn" aria-label="Giỏ hàng">
+                <i class="ti-shopping-cart"></i>
+                <span id="cartBadge" class="cart-badge" style="display:none;">0</span>
+            </button>
+            <div id="userIcon" style="position: relative; cursor: pointer;"></div>
+        </div>
+    </div>
+</div>
+<script>
+    window.__CURRENT_USER__ = <%- JSON.stringify(typeof currentUser !== 'undefined' ? currentUser : null).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026') %>;
+</script>

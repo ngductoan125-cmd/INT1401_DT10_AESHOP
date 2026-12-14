@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AESHOP - cửa hàng giày thể thao chính hãng Nike, Adidas, Puma. Miễn phí giao tiêu chuẩn, bảo hành 12 tháng, đổi trả 30 ngày, mã giảm giá cho thành viên.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="AESHOP">
+    <meta property="og:title" content="AESHOP - Giày thể thao chính hãng">
+    <meta property="og:description" content="Giày Nike, Adidas, Puma chính hãng. Miễn phí giao tiêu chuẩn, bảo hành 12 tháng.">
+    <meta property="og:image" content="/assets/img/hero-sneaker.jpg">
+    <link rel="icon" type="image/png" href="/assets/img/logo-mark.png">
+    <title><%= title || 'AESHOP - Trang chủ' %></title>
+    <link rel="stylesheet" href="/assets/css/styles.css">
+    <link rel="stylesheet" href="/assets/css/responsive.css">
+    <link rel="stylesheet" href="/assets/font/themify-icons-font/themify-icons/themify-icons.css">
+    <link rel="stylesheet" href="/assets/css/app.css">
+</head>
+<body>
+    <%- include('partials/header') %>
+
+    <!-- Hero tối giản: ảnh giày lớn + tên/giá + CTA (kiểu 1 trắng tối giản) -->
+    <section class="hero" aria-label="Sản phẩm nổi bật">
+        <div class="hero-media">
+            <img id="heroImg" src="/assets/img/hero-sneaker.jpg" alt="Giày sneaker trắng điểm nhấn đỏ">
+        </div>
+        <div class="hero-body">
+            <p class="hero-eyebrow">Bộ sưu tập tối giản</p>
+            <h1 id="heroName" class="hero-name">CLASSIC AIR</h1>
+            <p class="hero-desc">Thiết kế tối giản. Thoải mái cả ngày.</p>
+            <p class="hero-price"><span class="hero-price-from">Chỉ từ</span> <span id="heroPrice">650.000₫</span></p>
+            <div class="hero-actions">
+                <a id="heroBuy" class="btn btn-accent hero-btn" href="/products">MUA NGAY</a>
+                <a id="heroDetail" class="btn btn-outline hero-btn" href="/products?brand=NIKE">XEM CHI TIẾT</a>
+            </div>
+            <ul class="hero-perks">
+                <li>Miễn phí vận chuyển tiêu chuẩn</li>
+                <li>Bảo hành 12 tháng</li>
+                <li>Đổi trả 30 ngày</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="trust-strip" aria-label="Ưu điểm mua hàng">
+        <div><i class="ti-truck"></i><strong>Giao hàng toàn quốc</strong><span>Tiêu chuẩn miễn phí, giao nhanh +30.000₫</span></div>
+        <div><i class="ti-credit-card"></i><strong>Thanh toán linh hoạt</strong><span>COD, chuyển khoản QR, thẻ, ví điện tử</span></div>
+        <div><i class="ti-shield"></i><strong>Bảo mật OTP email</strong><span>Xác thực 2 lớp khi đăng ký, đăng nhập</span></div>
+        <div><i class="ti-reload"></i><strong>Đổi trả dễ dàng</strong><span>Hỗ trợ đổi size/màu, bảo hành 12 tháng</span></div>
+    </section>
+
+    <div id="content">
+        <div class="container-content">
+            <div class="content-1 center-content">
+                <a class="gener" href="/products?brand=NIKE">
+                    <img class="brand-logo" src="/assets/img/logo_nike.webp" alt="Nike">
+                    <h2 class="sub-name">GIÀY NIKE</h2>
+                </a>
+                <a class="gener" href="/products?brand=ADIDAS">
+                    <img class="brand-logo" src="/assets/img/logo_adidas.jpg" alt="Adidas">
+                    <h2 class="sub-name">GIÀY ADIDAS</h2>
+                </a>
+                <a class="gener" href="/products?brand=PUMA">
+                    <img class="brand-logo" src="/assets/img/logo_puma.jpg" alt="Puma">
+                    <h2 class="sub-name">GIÀY PUMA</h2>
+                </a>
+            </div>
+
+            <div class="content-2 center-content section-head">
+                <div class="content-2-1">
+                    <h2 class="title-1">SẢN PHẨM BÁN CHẠY</h2>
+                </div>
+                <a class="see-all" href="/products?brand=NIKE">Xem tất cả <span aria-hidden="true">→</span></a>
+            </div>
+
+            <div class="content-3 grid-template space-margin"></div>
+
+            <!-- Banner bộ sưu tập -->
+            <section class="collection-banner" aria-label="Bộ sưu tập mới">
+                <img src="/assets/img/collection-banner.jpg" alt="Người mẫu đi giày sneaker trắng trên phố">
+                <div class="collection-overlay">
+                    <h2>BỘ SƯU TẬP<br>MỚI NHẤT</h2>
+                    <p>Phong cách tối giản · Chất liệu cao cấp</p>
+                    <a class="btn btn-accent" href="/products">KHÁM PHÁ BỘ SƯU TẬP <span aria-hidden="true">→</span></a>
+                </div>
+                <div class="collection-perks">
+                    <div><strong>GIAO HÀNG TOÀN QUỐC</strong><span>Tiêu chuẩn miễn phí</span></div>
+                    <div><strong>CHÍNH HÃNG 100%</strong><span>Kiểm định nghiêm ngặt</span></div>
+                    <div><strong>ĐỔI TRẢ 30 NGÀY</strong><span>Hỗ trợ đổi size/màu</span></div>
+                </div>
+            </section>
+
+            <div class="content-4 center-content section-head">
+                <div class="content-4-1">
+                    <h2 class="title-1">ADIDAS NỔI BẬT</h2>
+                </div>
+                <a class="see-all" href="/products?brand=ADIDAS">Xem tất cả <span aria-hidden="true">→</span></a>
+            </div>
+
+            <div class="content-5 grid-template"></div>
+
+            <!-- Tìm theo phong cách -->
+            <section class="style-finder" aria-label="Tìm theo phong cách">
+                <h2 class="title-1 style-title">TÌM THEO PHONG CÁCH</h2>
+                <div class="style-grid">
+                    <a class="style-card" href="/products?q=Revolution">
+                        <img src="/assets/img/mau5.jpg" alt="Giày chạy bộ Running">
+                        <strong>RUNNING</strong>
+                        <span>Nhẹ, êm, bứt tốc</span>
+                    </a>
+                    <a class="style-card" href="/products?q=Stan%20Smith">
+                        <img src="/assets/img/adidas3.jpg" alt="Giày Lifestyle">
+                        <strong>LIFESTYLE</strong>
+                        <span>Phối đồ mỗi ngày</span>
+                    </a>
+                    <a class="style-card" href="/products?q=Dunk">
+                        <img src="/assets/img/mau3.jpg" alt="Giày cổ cao High Top">
+                        <strong>HIGH TOP</strong>
+                        <span>Cá tính, nổi bật</span>
+                    </a>
+                    <a class="style-card" href="/products?brand=PUMA">
+                        <img src="/assets/img/puma8.jpg" alt="Giày thể thao Sport">
+                        <strong>SPORT</strong>
+                        <span>Tập luyện thoải mái</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Dải ưu đãi: mã giảm giá đang chạy -->
+            <section class="promo-strip" aria-label="Ưu đãi thành viên">
+                <div>
+                    <strong>Ưu đãi thành viên: nhập mã WELCOME10 giảm 10% đơn từ 500.000₫</strong>
+                    <span>Thêm mã SALE15 giảm 15% đơn từ 1.500.000₫ và GIAM50K giảm 50.000₫ đơn từ 1.000.000₫. Áp dụng tại trang thanh toán, mỗi tài khoản dùng mỗi mã 1 lần.</span>
+                </div>
+                <a class="btn btn-accent" href="/products">MUA NGAY</a>
+            </section>
+
+            <section class="content-6">
+                <section class="container-content">
+                    <div class="text">
+                        <div class="text-1">
+                            <p class="sub-texr-1">Hơn 5 năm phát triển, AESHOP luôn mang đến những mẫu giày chất lượng tốt nhất với giá cả hợp lí nhất đến tay người tiêu dùng với hệ thống cửa hàng hàng đầu Việt Nam</p>
+                        </div>
+                        <div class="text-2">
+                            <h2 class="part1-text-2">12 tháng</h2>
+                            <p class="sub-part1">Bảo hành chính hãng</p>
+                        </div>
+                        <div class="text-2">
+                            <h2 class="part1-text-2">30 ngày</h2>
+                            <p class="sub-part1">Hỗ trợ đổi size/màu</p>
+                        </div>
+                    </div>
+                </section>
+            </section>
+        </div>
+    </div>
+
+    <div class="news-list">
+        <a class="news-item" href="/info/tin-tuc">
+            <img src="/assets/img/store-minimal.jpg" alt="Không gian cửa hàng AESHOP">
+            <h3>Không gian mua sắm tối giản tại AESHOP</h3>
+            <p>XEM CHI TIẾT...</p>
+        </a>
+        <a class="news-item" href="/products">
+            <img src="/assets/img/hero-sneaker.jpg" alt="Xu hướng giày sneaker trắng">
+            <h3>Sneaker trắng: xu hướng không bao giờ lỗi mốt</h3>
+            <p>XEM CHI TIẾT...</p>
+        </a>
+    </div>
+
+    <%- include('partials/footer') %>
+    <script src="/assets/js/index-products.js"></script>
+</body>
+</html>

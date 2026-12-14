@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AESHOP - cửa hàng giày thể thao chính hãng Nike, Adidas, Puma. Miễn phí giao tiêu chuẩn, bảo hành 12 tháng, đổi trả 30 ngày, mã giảm giá cho thành viên.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="AESHOP">
+    <meta property="og:title" content="AESHOP - Giày thể thao chính hãng">
+    <meta property="og:description" content="Giày Nike, Adidas, Puma chính hãng. Miễn phí giao tiêu chuẩn, bảo hành 12 tháng.">
+    <meta property="og:image" content="/assets/img/hero-sneaker.jpg">
+    <link rel="icon" type="image/png" href="/assets/img/logo-mark.png">
+    <title><%= title || 'Hồ sơ cá nhân - AESHOP' %></title>
+    <link rel="stylesheet" href="/assets/css/styles.css">
+    <link rel="stylesheet" href="/assets/css/responsive.css">
+    <link rel="stylesheet" href="/assets/font/themify-icons-font/themify-icons/themify-icons.css">
+    <link rel="stylesheet" href="/assets/css/app.css">
+</head>
+<body>
+    <%- include('partials/header') %>
+
+    <main class="page-wrap">
+        <div id="profileAlert" class="alert" role="alert"></div>
+
+        <section class="card" style="margin-bottom:22px">
+            <div class="profile-head">
+                <div class="avatar" id="userAvatar">?</div>
+                <div>
+                    <h1 id="userName" style="margin:0;font-size:26px">Đang tải...</h1>
+                    <p style="margin:4px 0;color:var(--muted)">
+                        <span id="userRoleBadge" class="badge shipping">Khách hàng</span>
+                        <span id="userVerifiedBadge" class="badge paid" hidden>Email đã xác thực</span>
+                    </p>
+                </div>
+                <a class="btn btn-ghost" id="adminLink" href="/admin" hidden style="margin-left:auto">Vào trang quản trị</a>
+            </div>
+
+            <dl class="info-list">
+                <div><dt>Email</dt><dd id="userEmail">-</dd></div>
+                <div><dt>Tên đăng nhập</dt><dd id="userUsername">-</dd></div>
+                <div><dt>Số điện thoại</dt><dd id="userPhone">-</dd></div>
+                <div><dt>Ngày sinh</dt><dd id="userDob">-</dd></div>
+                <div><dt>Giới tính</dt><dd id="userGender">-</dd></div>
+                <div><dt>Ngày tạo tài khoản</dt><dd id="userCreatedAt">-</dd></div>
+                <div style="grid-column:1/-1"><dt>Địa chỉ</dt><dd id="userAddress">-</dd></div>
+            </dl>
+
+            <div class="stats-row">
+                <div class="stat-box"><div class="num" id="statOrders">0</div><div class="lbl">Tổng đơn hàng</div></div>
+                <div class="stat-box"><div class="num" id="statSpent">0₫</div><div class="lbl">Tổng chi tiêu</div></div>
+                <div class="stat-box"><div class="num" id="statDelivered">0</div><div class="lbl">Đơn hoàn thành</div></div>
+                <div class="stat-box"><div class="num" id="statPending">0</div><div class="lbl">Đơn chờ xác nhận</div></div>
+            </div>
+        </section>
+
+        <div class="profile-grid">
+            <div>
+                <section class="card" style="margin-bottom:22px">
+                    <h2>Chỉnh sửa hồ sơ</h2>
+                    <form id="profileForm">
+                        <div class="form-group">
+                            <label for="pfFullname">Họ và tên *</label>
+                            <input type="text" id="pfFullname" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="pfPhone">Số điện thoại *</label>
+                                <input type="tel" id="pfPhone" inputmode="numeric" maxlength="10" minlength="10" pattern="0[0-9]{9}" title="Đúng 10 chữ số, bắt đầu bằng 0" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="pfDob">Ngày sinh</label>
+                                <input type="date" id="pfDob">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="pfGender">Giới tính</label>
+                            <select id="pfGender">
+                                <option value="">Không chọn</option>
+                                <option value="male">Nam</option>
+                                <option value="female">Nữ</option>
+                                <option value="other">Khác</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="pfAddress">Địa chỉ (số nhà, đường)</label>
+                            <input type="text" id="pfAddress">
+                        </div>
+                        <div class="form-row-3">
+                            <div class="form-group"><label for="pfWard">Phường/Xã</label><input type="text" id="pfWard"></div>
+                            <div class="form-group"><label for="pfDistrict">Quận/Huyện</label><input type="text" id="pfDistrict"></div>
+                            <div class="form-group"><label for="pfProvince">Tỉnh/Thành</label><input type="text" id="pfProvince"></div>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block" id="saveProfileBtn">Lưu hồ sơ</button>
+                    </form>
+                </section>
+
+            </div>
+
+            <div>
+            <section class="card" id="wishlist" style="margin-bottom:22px">
+                <h2>Sản phẩm yêu thích</h2>
+                <div id="wishlistContainer"><p style="color:var(--muted)">Đang tải danh sách yêu thích...</p></div>
+            </section>
+            <section class="card">
+                <h2>Lịch sử &amp; theo dõi đơn hàng</h2>
+                <div id="ordersContainer"><p style="color:var(--muted)">Đang tải đơn hàng...</p></div>
+            </section>
+            </div>
+        </div>
+    </main>
+
+    <%- include('partials/footer') %>
+    <script src="/assets/js/profile.js"></script>
+</body>
+</html>

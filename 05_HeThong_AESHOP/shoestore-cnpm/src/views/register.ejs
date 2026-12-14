@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AESHOP - cửa hàng giày thể thao chính hãng Nike, Adidas, Puma. Miễn phí giao tiêu chuẩn, bảo hành 12 tháng, đổi trả 30 ngày, mã giảm giá cho thành viên.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="AESHOP">
+    <meta property="og:title" content="AESHOP - Giày thể thao chính hãng">
+    <meta property="og:description" content="Giày Nike, Adidas, Puma chính hãng. Miễn phí giao tiêu chuẩn, bảo hành 12 tháng.">
+    <meta property="og:image" content="/assets/img/hero-sneaker.jpg">
+    <link rel="icon" type="image/png" href="/assets/img/logo-mark.png">
+    <title><%= title || 'Đăng Ký - AESHOP' %></title>
+    <link rel="stylesheet" href="/assets/css/styles.css">
+    <link rel="stylesheet" href="/assets/css/login.css">
+    <link rel="stylesheet" href="/assets/css/responsive.css">
+    <link rel="stylesheet" href="/assets/font/themify-icons-font/themify-icons/themify-icons.css">
+    <link rel="stylesheet" href="/assets/css/app.css">
+</head>
+<body>
+    <%- include('partials/header') %>
+
+    <div class="login-container">
+        <div class="login-wrapper">
+            <div class="login-form-section">
+                <h2>Đăng Ký</h2>
+                <p class="subtitle">Tạo tài khoản AESHOP, xác thực bằng mã OTP gửi về email.</p>
+
+                <div id="registerAlert" class="alert" role="alert"></div>
+
+                <form id="registerForm" class="login-form">
+                    <div class="form-group">
+                        <label for="fullname">Họ và Tên</label>
+                        <input type="text" id="fullname" name="fullname" placeholder="Nhập họ và tên" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="username">Tên đăng nhập</label>
+                        <input type="text" id="username" name="username" placeholder="Nhập tên đăng nhập" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="Nhập email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Số điện thoại *</label>
+                        <input type="tel" id="phone" name="phone" placeholder="Ví dụ: 0901234567" inputmode="numeric" autocomplete="tel" maxlength="10" minlength="10" pattern="0[0-9]{9}" title="Số điện thoại phải gồm đúng 10 chữ số và bắt đầu bằng 0" required>
+                        <p class="form-hint">Đúng 10 chữ số, bắt đầu bằng 0.</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address">Địa chỉ (số nhà, đường)</label>
+                        <input type="text" id="address" name="address" placeholder="Ví dụ: 123 Đường Lê Trọng Tấn">
+                    </div>
+
+                    <div class="form-row-3">
+                        <div class="form-group">
+                            <label for="ward">Phường/Xã</label>
+                            <input type="text" id="ward" name="ward" placeholder="Phường/Xã">
+                        </div>
+                        <div class="form-group">
+                            <label for="district">Quận/Huyện</label>
+                            <input type="text" id="district" name="district" placeholder="Quận/Huyện">
+                        </div>
+                        <div class="form-group">
+                            <label for="province">Tỉnh/Thành</label>
+                            <input type="text" id="province" name="province" placeholder="Tỉnh/Thành phố">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="dob">Ngày sinh</label>
+                            <input type="date" id="dob" name="dob">
+                        </div>
+                        <div class="form-group">
+                            <label for="gender">Giới tính</label>
+                            <select id="gender" name="gender">
+                                <option value="">Không chọn</option>
+                                <option value="male">Nam</option>
+                                <option value="female">Nữ</option>
+                                <option value="other">Khác</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Mật khẩu</label>
+                        <input type="password" id="password" name="password" placeholder="Ít nhất 6 ký tự" minlength="6" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword">Xác nhận mật khẩu</label>
+                        <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Nhập lại mật khẩu" minlength="6" required>
+                    </div>
+
+                    <button type="submit" class="login-btn" id="registerSubmitBtn">Đăng ký &amp; nhận OTP</button>
+                </form>
+
+                <div class="signup-link" style="margin-top: 16px;">
+                    <p>Đã có tài khoản? <a href="/login">Đăng nhập</a></p>
+                </div>
+            </div>
+
+            <div class="login-image-section">
+                <img src="/assets/img/store-minimal.jpg" alt="Sneakers">
+                <div class="image-overlay">
+                    <h3>AESHOP</h3>
+                    <p>Gia nhập cộng đồng yêu giày</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <%- include('partials/footer') %>
+    <script src="/assets/js/register.js"></script>
+</body>
+</html>

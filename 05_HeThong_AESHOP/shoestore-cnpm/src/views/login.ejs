@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AESHOP - cửa hàng giày thể thao chính hãng Nike, Adidas, Puma. Miễn phí giao tiêu chuẩn, bảo hành 12 tháng, đổi trả 30 ngày, mã giảm giá cho thành viên.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="AESHOP">
+    <meta property="og:title" content="AESHOP - Giày thể thao chính hãng">
+    <meta property="og:description" content="Giày Nike, Adidas, Puma chính hãng. Miễn phí giao tiêu chuẩn, bảo hành 12 tháng.">
+    <meta property="og:image" content="/assets/img/hero-sneaker.jpg">
+    <link rel="icon" type="image/png" href="/assets/img/logo-mark.png">
+    <title><%= title || 'Đăng Nhập - AESHOP' %></title>
+    <link rel="stylesheet" href="/assets/css/styles.css">
+    <link rel="stylesheet" href="/assets/css/login.css">
+    <link rel="stylesheet" href="/assets/css/responsive.css">
+    <link rel="stylesheet" href="/assets/font/themify-icons-font/themify-icons/themify-icons.css">
+    <link rel="stylesheet" href="/assets/css/app.css">
+</head>
+<body>
+    <%- include('partials/header') %>
+
+    <div class="login-container">
+        <div class="login-wrapper">
+            <div class="login-form-section">
+                <h2>Đăng Nhập</h2>
+                <p class="subtitle">Chào mừng bạn trở lại. Sau khi nhập mật khẩu, bạn sẽ nhận mã OTP qua email.</p>
+
+                <div id="loginAlert" class="alert" role="alert"></div>
+
+                <form id="loginForm" class="login-form">
+                    <div class="form-group">
+                        <label for="email">Email hoặc Tên đăng nhập</label>
+                        <input type="text" id="email" name="email" placeholder="Nhập email hoặc tên đăng nhập" required>
+                        <span class="error-message" id="emailError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Mật khẩu</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="password" name="password" placeholder="Nhập mật khẩu" required>
+                            <i class="ti-eye toggle-password" id="togglePasswordBtn"></i>
+                        </div>
+                        <span class="error-message" id="passwordError"></span>
+                    </div>
+
+                    <div style="text-align:right;margin-bottom:14px"><a href="/forgot-password">Quên mật khẩu?</a></div>
+                    <button type="submit" class="login-btn" id="loginSubmitBtn">Đăng nhập &amp; nhận OTP</button>
+                </form>
+
+                <div class="divider">
+                    <span>Hoặc</span>
+                </div>
+
+                <div class="signup-link">
+                    <p>Chưa có tài khoản? <a href="/register">Đăng ký ngay</a></p>
+                </div>
+            </div>
+
+            <div class="login-image-section">
+                <img src="/assets/img/hero-sneaker.jpg" alt="Giày sneaker trắng tối giản">
+                <div class="image-overlay">
+                    <h3>AESHOP</h3>
+                    <p>Tìm kiếm giày yêu thích của bạn</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <%- include('partials/footer') %>
+    <script src="/assets/js/login.js"></script>
+</body>
+</html>

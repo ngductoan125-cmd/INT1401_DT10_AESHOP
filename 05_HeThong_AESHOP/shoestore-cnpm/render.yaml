@@ -1,0 +1,55 @@
+services:
+  - type: web
+    name: shoestore-cnpm
+    env: node
+    plan: free
+    # Seed runs at start (not build) and is idempotent: catalog/coupons use
+    # INSERT OR IGNORE and demo accounts are never overwritten. On the free
+    # plan there is no persistent disk, so SQLite data is EPHEMERAL: it can
+    # be lost on restart/redeploy. For real use, attach a persistent disk
+    # (paid plan) and point DB_PATH at it, or move to a managed database.
+    buildCommand: npm ci
+    startCommand: node src/config/seed.js && npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: OTP_SECRET
+        generateValue: true
+      # Ephemeral path on free plan (see note above).
+      - key: DB_PATH
+        value: /tmp/shoestore.sqlite
+      # Demo accounts (public passwords, grading/demo only). Set to "true"
+      # only for a demo deployment; leave unset/false for real use. Seeding
+      # never overwrites an existing account or its password.
+      - key: SEED_DEMO
+        sync: false
+      - key: UNPAID_ORDER_TTL_MINUTES
+        value: 30
+      # PORT is injected by Render; the app listens on process.env.PORT.
+      # OTP email (required in production) and VietQR bank transfer:
+      # fill real values in the Render dashboard, never commit secrets.
+      # There is no public deploy URL in this repo; Render assigns one
+      # after the first successful deploy.
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: 587
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: SMTP_FROM
+        sync: false
+      - key: BANK_BIN
+        sync: false
+      - key: BANK_NAME
+        sync: false
+      - key: BANK_ACCOUNT
+        sync: false
+      - key: BANK_ACCOUNT_NAME
+        sync: false

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AESHOP - cửa hàng giày thể thao chính hãng Nike, Adidas, Puma. Miễn phí giao tiêu chuẩn, bảo hành 12 tháng, đổi trả 30 ngày, mã giảm giá cho thành viên.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="AESHOP">
+    <meta property="og:title" content="AESHOP - Giày thể thao chính hãng">
+    <meta property="og:description" content="Giày Nike, Adidas, Puma chính hãng. Miễn phí giao tiêu chuẩn, bảo hành 12 tháng.">
+    <meta property="og:image" content="/assets/img/hero-sneaker.jpg">
+    <link rel="icon" type="image/png" href="/assets/img/logo-mark.png">
+    <title><%= title || 'Admin Dashboard - AESHOP' %></title>
+    <link rel="stylesheet" href="/assets/font/themify-icons-font/themify-icons/themify-icons.css">
+    <link rel="stylesheet" href="/assets/css/app.css">
+</head>
+<body>
+    <div class="admin-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>AESHOP Admin</h2>
+                <p>Quản trị cửa hàng</p>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a class="active" href="#statsTab" data-tab="statsTab"><i class="ti-stats-up"></i> Thống kê doanh thu</a></li>
+                <li><a href="#productsTab" data-tab="productsTab"><i class="ti-package"></i> Sản phẩm & Tồn kho</a></li>
+                <li><a href="#ordersTab" data-tab="ordersTab"><i class="ti-archive"></i> Quản lý đơn hàng</a></li>
+                <li><a href="#customersTab" data-tab="customersTab"><i class="ti-user"></i> Khách hàng</a></li>
+                <li><a href="#couponsTab" data-tab="couponsTab"><i class="ti-ticket"></i> Mã giảm giá</a></li>
+                <li><a href="/profile"><i class="ti-id-badge"></i> Hồ sơ của tôi</a></li>
+                <li><a href="/"><i class="ti-home"></i> Xem cửa hàng</a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <button type="button" id="adminLogoutBtn" class="logout-btn"><i class="ti-power-off"></i> Đăng xuất</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="top-bar">
+                <h1>Bảng điều khiển quản trị</h1>
+                <span id="adminUserLabel" class="admin-user-label">Admin</span>
+            </div>
+
+            <div id="adminAlert"></div>
+
+            <!-- Stats Tab -->
+            <section id="statsTab" class="tab-section active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Tổng doanh thu (không tính đơn hủy)</h3>
+                        <div class="value" id="statTotalRevenue">0₫</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Đơn chờ xác nhận</h3>
+                        <div class="value" id="statPending">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Đơn đang giao</h3>
+                        <div class="value" id="statShipping">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Đơn hoàn thành</h3>
+                        <div class="value" id="statDelivered">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Đã thu (đơn đã thanh toán)</h3>
+                        <div class="value" id="statPaidRevenue">0₫</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Chờ xác nhận tiền</h3>
+                        <div class="value" id="statPendingPayments">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Sản phẩm đang bán</h3>
+                        <div class="value" id="statProducts">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Khách hàng</h3>
+                        <div class="value" id="statCustomers">0</div>
+                    </div>
+                </div>
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2>Sản phẩm bán chạy</h2>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Mã SP</th>
+                                <th>Tên sản phẩm</th>
+                                <th>Số lượng đã bán</th>
+                                <th>Doanh thu</th>
+                            </tr>
+                        </thead>
+                        <tbody id="topProductsBody">
+                            <tr><td colspan="4">Đang tải...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Products & Variants Tab -->
+            <section id="productsTab" class="tab-section">
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2>Quản lý sản phẩm & Tồn kho theo Size/Màu</h2>
+                        <button type="button" id="openAddProductBtn" class="btn btn-primary"><i class="ti-plus"></i> Thêm sản phẩm</button>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Mã</th>
+                                <th>Tên</th>
+                                <th>Hãng</th>
+                                <th>Giá bán</th>
+                                <th>Trạng thái</th>
+                                <th>Hành động</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminProductsBody">
+                            <tr><td colspan="6">Đang tải...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Orders Tab -->
+            <section id="ordersTab" class="tab-section">
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2>Quản lý đơn hàng</h2>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Mã đơn</th>
+                                <th>Khách hàng</th>
+                                <th>Tổng tiền</th>
+                                <th>Thanh toán</th>
+                                <th>Trạng thái đơn</th>
+                                <th>Cập nhật</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminOrdersBody">
+                            <tr><td colspan="6">Đang tải...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            <!-- Customers Tab -->
+            <section id="customersTab" class="tab-section">
+                <div class="panel">
+                    <div class="panel-header"><h2>Danh sách khách hàng</h2></div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Khách hàng</th>
+                                <th>Liên hệ</th>
+                                <th>Địa chỉ</th>
+                                <th>Vai trò</th>
+                                <th>Đơn hàng</th>
+                                <th>Tổng chi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminCustomersBody">
+                            <tr><td colspan="6">Đang tải...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            <!-- Coupons Tab -->
+            <section id="couponsTab" class="tab-section">
+                <div class="panel">
+                    <div class="panel-header"><h2>Quản lý mã giảm giá</h2></div>
+                    <form id="couponForm" style="margin-bottom:22px">
+                        <input type="hidden" id="couponEditId" value="">
+                        <div class="form-row-3">
+                            <div class="form-group"><label for="couponCodeInput">Mã *</label>
+                                <input type="text" id="couponCodeInput" placeholder="VD: TET2027" maxlength="30" required style="text-transform:uppercase"></div>
+                            <div class="form-group"><label for="couponType">Loại giảm</label>
+                                <select id="couponType"><option value="percent">Phần trăm (%)</option><option value="fixed">Số tiền cố định (₫)</option></select></div>
+                            <div class="form-group"><label for="couponValue">Giá trị giảm *</label>
+                                <input type="number" id="couponValue" min="1" required placeholder="10 hoặc 50000"></div>
+                        </div>
+                        <div class="form-row-3">
+                            <div class="form-group"><label for="couponMin">Đơn tối thiểu (₫)</label>
+                                <input type="number" id="couponMin" min="0" value="0"></div>
+                            <div class="form-group"><label for="couponMax">Giảm tối đa (₫, 0 = không giới hạn)</label>
+                                <input type="number" id="couponMax" min="0" value="0"></div>
+                            <div class="form-group"><label for="couponUsageLimit">Tổng lượt dùng (0 = không giới hạn)</label>
+                                <input type="number" id="couponUsageLimit" min="0" value="0"></div>
+                        </div>
+                        <div class="form-row-3">
+                            <div class="form-group"><label for="couponPerUser">Lượt dùng / khách</label>
+                                <input type="number" id="couponPerUser" min="1" value="1"></div>
+                            <div class="form-group"><label for="couponExpires">Hết hạn</label>
+                                <input type="date" id="couponExpires"></div>
+                            <div class="form-group"><label for="couponDesc">Mô tả</label>
+                                <input type="text" id="couponDesc" maxlength="255" placeholder="Giảm 10% đơn từ 500.000₫"></div>
+                        </div>
+                        <div style="display:flex;gap:10px;flex-wrap:wrap">
+                            <button type="submit" class="btn btn-primary" id="couponSubmitBtn">Tạo mã giảm giá</button>
+                            <button type="button" class="btn btn-ghost" id="couponResetBtn" hidden>Hủy sửa</button>
+                        </div>
+                    </form>
+                    <table>
+                        <thead>
+                            <tr><th>Mã</th><th>Ưu đãi</th><th>Điều kiện</th><th>Đã dùng</th><th>Hết hạn</th><th>Trạng thái</th><th>Hành động</th></tr>
+                        </thead>
+                        <tbody id="adminCouponsBody">
+                            <tr><td colspan="7">Đang tải...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Product Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <h2 id="productModalTitle" style="margin-bottom:16px;">Thêm sản phẩm</h2>
+            <form id="productForm">
+                <input type="hidden" id="prodEditMode" value="create">
+                <div class="form-group">
+                    <label for="prodId">Mã sản phẩm (ID)</label>
+                    <input type="text" id="prodId" required placeholder="vd: prod100">
+                </div>
+                <div class="form-group">
+                    <label for="prodName">Tên sản phẩm</label>
+                    <input type="text" id="prodName" required>
+                </div>
+                <div class="form-group">
+                    <label for="prodBrand">Hãng</label>
+                    <select id="prodBrand" required>
+                        <option value="NIKE">NIKE</option>
+                        <option value="ADIDAS">ADIDAS</option>
+                        <option value="PUMA">PUMA</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="prodPrice">Giá gốc (VNĐ)</label>
+                    <input type="number" id="prodPrice" required min="0">
+                </div>
+                <div class="form-group">
+                    <label for="prodDiscount">Giảm giá (%)</label>
+                    <input type="number" id="prodDiscount" value="0" min="0" max="100">
+                </div>
+                <div class="form-group">
+                    <label for="prodImage">Đường dẫn ảnh</label>
+                    <input type="text" id="prodImage" value="/assets/img/mau1.jpg" required>
+                </div>
+                <div class="form-group">
+                    <label for="prodDesc">Mô tả</label>
+                    <textarea id="prodDesc" rows="2"></textarea>
+                </div>
+                <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px;">
+                    <button type="button" id="closeProductModalBtn" class="btn btn-secondary">Đóng</button>
+                    <button type="submit" class="btn btn-primary">Lưu sản phẩm</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Variant Stock Modal -->
+    <div id="variantModal" class="modal">
+        <div class="modal-content">
+            <h2 id="variantModalTitle" style="margin-bottom:14px;">Tồn kho theo Size / Màu</h2>
+            <div id="variantListContainer" style="margin-bottom:16px;"></div>
+            <form id="addVariantForm" style="border-top:1px solid #eee;padding-top:12px;">
+                <h4 style="margin-bottom:10px;">Thêm / Cập nhật biến thể</h4>
+                <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+                    <div class="form-group">
+                        <label for="varSize">Size</label>
+                        <input type="number" id="varSize" value="40" min="35" max="46" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="varColor">Màu</label>
+                        <input type="text" id="varColor" value="White" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="varStock">Tồn kho</label>
+                        <input type="number" id="varStock" value="5" min="0" required>
+                    </div>
+                </div>
+                <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:10px;">
+                    <button type="button" id="closeVariantModalBtn" class="btn btn-secondary">Đóng</button>
+                    <button type="submit" class="btn btn-success">Lưu biến thể</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/assets/js/api.js"></script>
+    <script src="/assets/js/admin.js"></script>
+</body>
+</html>

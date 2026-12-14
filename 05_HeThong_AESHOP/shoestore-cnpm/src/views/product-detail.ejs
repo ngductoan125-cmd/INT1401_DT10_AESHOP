@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AESHOP - cửa hàng giày thể thao chính hãng Nike, Adidas, Puma. Miễn phí giao tiêu chuẩn, bảo hành 12 tháng, đổi trả 30 ngày, mã giảm giá cho thành viên.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="AESHOP">
+    <meta property="og:title" content="AESHOP - Giày thể thao chính hãng">
+    <meta property="og:description" content="Giày Nike, Adidas, Puma chính hãng. Miễn phí giao tiêu chuẩn, bảo hành 12 tháng.">
+    <meta property="og:image" content="/assets/img/hero-sneaker.jpg">
+    <link rel="icon" type="image/png" href="/assets/img/logo-mark.png">
+    <title><%= title || 'Chi tiết sản phẩm - AESHOP' %></title>
+    <link rel="stylesheet" href="/assets/css/styles.css">
+    <link rel="stylesheet" href="/assets/css/product-detail.css">
+    <link rel="stylesheet" href="/assets/css/responsive.css">
+    <link rel="stylesheet" href="/assets/font/themify-icons-font/themify-icons/themify-icons.css">
+    <link rel="stylesheet" href="/assets/css/app.css">
+</head>
+<body data-product-id="<%= productId %>">
+    <%- include('partials/header') %>
+
+    <div id="content">
+        <div class="container-content detail-container">
+            <div class="product-detail-wrapper">
+                <div class="product-detail-image">
+                    <img id="p-img" src="/assets/img/hero-sneaker.jpg" alt="Sản phẩm" class="main-image">
+                    <div class="discount-badge-detail" id="discountBadge"></div>
+                </div>
+
+                <div class="product-detail-info">
+                    <h1 id="p-name">Đang tải...</h1>
+
+                    <div class="rating-section">
+                        <div class="stars" id="ratingStars"></div>
+                        <span id="reviewCount" class="review-count"></span>
+                    </div>
+
+                    <div class="price-section">
+                        <span id="p-price-old" class="price-old"></span>
+                        <span id="p-price-new" class="price-new"></span>
+                        <span id="discountPercent" class="discount-percent"></span>
+                    </div>
+                    <p id="p-desc" class="product-description"></p>
+
+                    <div class="product-colors">
+                        <p class="label">Màu sắc:</p>
+                        <div id="colorButtons" class="color-options"></div>
+                    </div>
+
+                    <div class="product-sizes">
+                        <p class="label">Kích cỡ (Size):</p>
+                        <div id="sizeButtons" class="size-options"></div>
+                    </div>
+
+                    <div class="product-quantity">
+                        <p class="label">Số lượng:</p>
+                        <div class="quantity-control">
+                            <button id="minus" type="button" class="qty-btn">−</button>
+                            <input id="qty" type="number" value="1" min="1" max="99">
+                            <button id="plus" type="button" class="qty-btn">+</button>
+                        </div>
+                        <span id="stockStatus" class="stock-status"></span>
+                    </div>
+
+                    <div id="detailMessage" style="margin-bottom:12px;font-size:14px;font-weight:600;display:none;"></div>
+
+                    <div class="product-actions">
+                        <button id="buy" type="button" class="btn-buy">
+                            <i class="ti-bolt"></i> Mua Ngay
+                        </button>
+                        <button id="addcart" type="button" class="btn-add-cart">
+                            <i class="ti-shopping-cart"></i> Thêm Vào Giỏ
+                        </button>
+                        <button id="wishlistBtn" type="button" class="btn-wishlist" data-wishlist-id="<%= productId %>" aria-pressed="false">
+                            <i class="ti-heart" aria-hidden="true"></i><span class="wishlist-label">Yêu thích</span>
+                        </button>
+                    </div>
+
+                    <div class="product-info-details">
+                        <div class="info-item">
+                            <i class="ti-truck"></i>
+                            <div>
+                                <h4>Giao hàng nhanh</h4>
+                                <p>Miễn phí cho đơn tiêu chuẩn</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="ti-shield"></i>
+                            <div>
+                                <h4>Chính hãng 100%</h4>
+                                <p>Bảo hành 12 tháng</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="ti-reload"></i>
+                            <div>
+                                <h4>Thanh toán COD</h4>
+                                <p>Kiểm tra hàng khi nhận</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="reviews-section" id="reviews" aria-label="Đánh giá sản phẩm">
+        <div class="reviews-card">
+            <h2 style="margin:0 0 18px">Đánh giá từ khách hàng</h2>
+            <div id="reviewsContainer"><p style="color:var(--muted)">Đang tải đánh giá...</p></div>
+            <div id="reviewFormContainer"></div>
+        </div>
+    </section>
+
+    <%- include('partials/footer') %>
+    <script src="/assets/js/detail-products.js"></script>
+</body>
+</html>

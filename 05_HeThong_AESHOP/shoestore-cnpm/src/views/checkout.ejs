@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AESHOP - cửa hàng giày thể thao chính hãng Nike, Adidas, Puma. Miễn phí giao tiêu chuẩn, bảo hành 12 tháng, đổi trả 30 ngày, mã giảm giá cho thành viên.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="AESHOP">
+    <meta property="og:title" content="AESHOP - Giày thể thao chính hãng">
+    <meta property="og:description" content="Giày Nike, Adidas, Puma chính hãng. Miễn phí giao tiêu chuẩn, bảo hành 12 tháng.">
+    <meta property="og:image" content="/assets/img/hero-sneaker.jpg">
+    <link rel="icon" type="image/png" href="/assets/img/logo-mark.png">
+    <title><%= title || 'Thanh toán - AESHOP' %></title>
+    <link rel="stylesheet" href="/assets/css/styles.css">
+    <link rel="stylesheet" href="/assets/css/responsive.css">
+    <link rel="stylesheet" href="/assets/font/themify-icons-font/themify-icons/themify-icons.css">
+    <link rel="stylesheet" href="/assets/css/app.css">
+</head>
+<body>
+    <%- include('partials/header') %>
+
+    <div class="checkout-container">
+        <div class="checkout-header">
+            <h1>Thanh toán đơn hàng</h1>
+            <p>COD, chuyển khoản QR, thẻ ngân hàng hoặc ví điện tử</p>
+        </div>
+
+        <div id="checkoutAlert" class="alert" role="alert"></div>
+
+        <div class="checkout-content">
+            <form id="checkoutForm" class="checkout-form">
+                <div class="form-section">
+                    <h2>Thông tin giao hàng</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="shippingName">Họ và tên người nhận *</label>
+                            <input type="text" id="shippingName" name="shippingName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="shippingPhone">Số điện thoại *</label>
+                            <input type="tel" id="shippingPhone" name="shippingPhone" inputmode="numeric" maxlength="10" minlength="10" pattern="0[0-9]{9}" title="Số điện thoại phải gồm đúng 10 chữ số và bắt đầu bằng 0" placeholder="0901234567" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="shippingAddress">Địa chỉ giao hàng *</label>
+                        <input type="text" id="shippingAddress" name="shippingAddress" placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/thành" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="notes">Ghi chú đơn hàng</label>
+                        <textarea id="notes" name="notes" rows="2" placeholder="Ví dụ: Giao giờ hành chính..."></textarea>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h2>Phương thức vận chuyển</h2>
+                    <div class="choice-grid">
+                        <label class="choice-card">
+                            <input type="radio" name="shipping" value="standard" checked>
+                            <span><strong>Giao tiêu chuẩn</strong><span>Miễn phí, 2-4 ngày</span></span>
+                        </label>
+                        <label class="choice-card">
+                            <input type="radio" name="shipping" value="express">
+                            <span><strong>Giao nhanh</strong><span>+30.000₫, ưu tiên xử lý</span></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h2>Phương thức thanh toán</h2>
+                    <div class="choice-grid" id="paymentMethods">
+                        <label class="choice-card">
+                            <input type="radio" name="payment" value="cod" checked>
+                            <span><strong>Thanh toán khi nhận hàng (COD)</strong><span>Tiền mặt khi nhận giày</span></span>
+                        </label>
+                        <label class="choice-card">
+                            <input type="radio" name="payment" value="bank_transfer">
+                            <span><strong>Chuyển khoản / QR ngân hàng</strong><span>Quét VietQR, ghi đúng nội dung đơn</span></span>
+                        </label>
+                        <label class="choice-card">
+                            <input type="radio" name="payment" value="card">
+                            <span><strong>Thẻ ngân hàng</strong><span>Visa/Mastercard/Napas</span></span>
+                        </label>
+                        <label class="choice-card">
+                            <input type="radio" name="payment" value="momo">
+                            <span><strong>Ví MoMo</strong><span>Quét mã QR bằng ứng dụng MoMo</span></span>
+                        </label>
+                        <label class="choice-card">
+                            <input type="radio" name="payment" value="zalopay">
+                            <span><strong>Ví ZaloPay</strong><span>Quét mã QR bằng ứng dụng ZaloPay</span></span>
+                        </label>
+                        <label class="choice-card">
+                            <input type="radio" name="payment" value="vnpay">
+                            <span><strong>VNPay</strong><span>QR ngân hàng qua VNPay</span></span>
+                        </label>
+                    </div>
+
+                    <div class="payment-panel" id="bankPanel" hidden>
+                        <strong>Chuyển khoản ngân hàng</strong>
+                        <div id="bankConfigInfo" style="margin-top:8px;color:var(--muted)">Đang kiểm tra cấu hình ngân hàng...</div>
+                        <p class="form-hint">Sau khi đặt hàng, mã QR kèm số tiền và nội dung chuyển khoản của riêng đơn sẽ hiện ở đây.</p>
+                    </div>
+
+                    <div class="payment-panel" id="cardPanel" hidden>
+                        <strong>Thông tin thẻ</strong>
+                        <p class="form-hint">Thông tin thẻ được xử lý bảo mật và không lưu trên hệ thống.</p>
+                        <p class="test-mode-note">Thanh toán thẻ đang ở chế độ thử nghiệm, không phát sinh giao dịch thật.</p>
+                        <div class="form-group" style="margin-top:12px">
+                            <label for="cardNumber">Số thẻ</label>
+                            <input type="text" id="cardNumber" inputmode="numeric" autocomplete="cc-number" maxlength="23" placeholder="•••• •••• •••• ••••">
+                        </div>
+                        <div class="form-group">
+                            <label for="cardHolder">Tên chủ thẻ</label>
+                            <input type="text" id="cardHolder" autocomplete="cc-name" placeholder="NGUYEN VAN A">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="cardExpiry">Hạn thẻ (MM/YY)</label>
+                                <input type="text" id="cardExpiry" inputmode="numeric" autocomplete="cc-exp" maxlength="5" placeholder="12/28">
+                            </div>
+                            <div class="form-group">
+                                <label for="cardCvv">CVV</label>
+                                <input type="password" id="cardCvv" inputmode="numeric" autocomplete="cc-csc" maxlength="4" placeholder="123">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="payment-panel" id="walletPanel" hidden>
+                        <strong id="walletTitle">Ví điện tử</strong>
+                        <p class="form-hint">Sau khi đặt hàng, mã QR thanh toán của ví sẽ hiện ở đây để bạn quét và xác nhận.</p>
+                        <p class="test-mode-note">Thanh toán ví đang ở chế độ thử nghiệm, không phát sinh giao dịch thật.</p>
+                    </div>
+
+                    <div class="payment-panel" id="paymentResult" hidden></div>
+                </div>
+
+                <div class="checkout-actions">
+                    <a href="/products" class="btn btn-ghost">Tiếp tục mua sắm</a>
+                    <button type="submit" id="placeOrderBtn" class="btn btn-accent">Đặt hàng</button>
+                </div>
+            </form>
+
+            <div class="order-summary">
+                <h2>Tóm tắt đơn hàng</h2>
+                <div id="orderItemsContainer">
+                    <div style="color:#666;padding:12px 0;">Đang tải giỏ hàng...</div>
+                </div>
+                <div class="coupon-box">
+                    <h3>Mã giảm giá</h3>
+                    <div class="coupon-row">
+                        <input type="text" id="couponCode" placeholder="Nhập mã (VD: WELCOME10)" autocomplete="off" maxlength="30">
+                        <button type="button" class="btn btn-primary" id="applyCouponBtn">Áp dụng</button>
+                        <button type="button" class="btn btn-ghost" id="removeCouponBtn" hidden>Bỏ mã</button>
+                    </div>
+                    <p class="coupon-msg" id="couponMsg" role="alert"></p>
+                    <div class="coupon-chips" id="couponChips" aria-label="Mã giảm giá khả dụng"></div>
+                </div>
+                <div class="order-total-section">
+                    <div class="total-row">
+                        <span>Tạm tính:</span>
+                        <span id="subtotal" class="amount">0₫</span>
+                    </div>
+                    <div class="total-row discount" id="discountRow" hidden>
+                        <span>Giảm giá<span id="discountCodeLabel"></span>:</span>
+                        <span id="discountAmount" class="amount">0₫</span>
+                    </div>
+                    <div class="total-row">
+                        <span>Phí vận chuyển:</span>
+                        <span id="shippingFee" class="amount">Miễn phí</span>
+                    </div>
+                    <div class="total-row final">
+                        <span>Tổng cộng:</span>
+                        <span id="totalAmount" class="amount">0₫</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <%- include('partials/footer') %>
+    <script src="/assets/js/checkout.js"></script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+[DEV OTP] Mã OTP xác thực đăng ký cho r1@test.local: 132916 (hết hạn sau 5 phút)
+TC-01 Pass - Đăng ký: HTTP 201 - Đã gửi mã OTP về email, vui lòng nhập mã để hoàn tất đăng ký; Xác thực OTP: HTTP 200 - Xác thực thành công; /me đúng email, email_verified=1
+TC-02 Pass - HTTP 400 - Vui lòng nhập đầy đủ họ tên, tên đăng nhập, email, số điện thoại và mật khẩu; không tạo tài khoản
+TC-03 Pass - HTTP 400 - Email không đúng định dạng
+TC-04 Pass - ab: HTTP 400 - Tên đăng nhập phải gồm 3-30 ký tự chữ, số, dấu . _ -; a b!: HTTP 400 - Tên đăng nhập phải gồm 3-30 ký tự chữ, số, dấu . _ -
+TC-05 Pass - 090123456: HTTP 400 - Số điện thoại phải gồm đúng 10 chữ số và bắt đầu bằng 0; 09012345678: HTTP 400 - Số điện thoại phải gồm đúng 10 chữ số và bắt đầu bằng 0
+TC-06 Pass - mật khẩu 5 ký tự: HTTP 400 - Mật khẩu phải gồm 6-72 ký tự; mật khẩu 73 ký tự: HTTP 400 - Mật khẩu phải gồm 6-72 ký tự
+[DEV OTP] Mã OTP xác thực đăng ký cho r11@test.local: 855953 (hết hạn sau 5 phút)
+TC-07 Fail - gender xyz kỳ vọng HTTP 400, thực tế 201: {"message":"Đã gửi mã OTP về email, vui lòng nhập mã để hoàn tất đăng ký","requiresOtp":true,"purpose":"register","email":"r11@test.local","devMode":true,"user":{"id":2,"email":"r11@test.local","username":"r11_user","ful
+TC-08 Pass - HTTP 409 - Email đã được đăng ký
+TC-09 Pass - trùng username: HTTP 409 - Tên đăng nhập đã tồn tại; trùng phone: HTTP 409 - Số điện thoại đã được sử dụng
+TC-10 Pass - sai mật khẩu: HTTP 401 - Email/tên đăng nhập hoặc mật khẩu không đúng; email không tồn tại: HTTP 401 - Email/tên đăng nhập hoặc mật khẩu không đúng; thông báo giống nhau
+[DEV OTP] Mã OTP đăng nhập cho u18@test.local: 775048 (hết hạn sau 5 phút)
+TC-11 Pass - Login bước 1 HTTP 200 nhưng /me 401; sau OTP đúng /me 200
+[DEV OTP] Mã OTP đăng nhập cho u19@test.local: 509563 (hết hạn sau 5 phút)
+TC-12 Pass - OTP 5 số bị 400; sai 5 lần bị khóa, mã đúng sau đó nhận 429
+[DEV OTP] Mã OTP đăng nhập cho u20@test.local: 184008 (hết hạn sau 5 phút)
+[DEV OTP] Mã OTP đăng nhập cho u20@test.local: 268920 (hết hạn sau 5 phút)
+TC-13 Pass - OTP hết hạn bị 400; OTP đã dùng không dùng lại được (400)
+[DEV OTP] Mã OTP đăng nhập cho u21@test.local: 129460 (hết hạn sau 5 phút)
+TC-14 Pass - gửi lại ngay: HTTP 429 - Vui lòng đợi 60 giây để gửi lại mã, retryAfterSeconds=60
+[DEV OTP] Mã OTP đặt lại mật khẩu cho u22@test.local: 023312 (hết hạn sau 5 phút)
+[DEV OTP] Mã OTP đăng nhập cho u22@test.local: 531224 (hết hạn sau 5 phút)
+TC-15 Pass - email lạ: HTTP 200 - Nếu email tồn tại, mã OTP đặt lại mật khẩu đã được gửi về email; đặt lại mật khẩu: HTTP 200 - Đặt lại mật khẩu thành công, vui lòng đăng nhập lại; mật khẩu cũ 401, mật khẩu mới đăng nhập được
+[DEV OTP] Mã OTP đăng nhập cho u23@test.local: 404859 (hết hạn sau 5 phút)
+TC-16 Pass - Cập nhật hợp lệ 200; trùng phone 409; gender sai 400
+[DEV OTP] Mã OTP đăng nhập cho u25@test.local: 660903 (hết hạn sau 5 phút)
+TC-17 Pass - Thêm giỏ 201, 1 dòng, tạm tính 1.000.000
+[DEV OTP] Mã OTP đăng nhập cho u27@test.local: 490818 (hết hạn sau 5 phút)
+TC-18 Pass - Một dòng số lượng 3, tạm tính 1.500.000
+[DEV OTP] Mã OTP đăng nhập cho u29@test.local: 011388 (hết hạn sau 5 phút)
+TC-19 Pass - quantity=0: HTTP 400 - Dữ liệu sản phẩm hoặc số lượng không hợp lệ; quantity=-1: HTTP 400 - Dữ liệu sản phẩm hoặc số lượng không hợp lệ; quantity=1.5: HTTP 400 - Dữ liệu sản phẩm hoặc số lượng không hợp lệ; quantity=4: HTTP 400 - Không đủ hàng; giỏ vẫn trống
+[DEV OTP] Mã OTP đăng nhập cho u31@test.local: 538499 (hết hạn sau 5 phút)
+TC-20 Pass - Biến thể không tồn tại 404; sản phẩm ngừng bán 404
+[DEV OTP] Mã OTP đăng nhập cho u33@test.local: 382797 (hết hạn sau 5 phút)
+TC-21 Pass - Số lượng thành 4, tạm tính 2.000.000
+[DEV OTP] Mã OTP đăng nhập cho u35@test.local: 597298 (hết hạn sau 5 phút)
+TC-22 Pass - quantity=0: HTTP 400 - Số lượng không hợp lệ; quantity=4: HTTP 400 - Không đủ hàng; số lượng giữ nguyên 1
+[DEV OTP] Mã OTP đăng nhập cho u37@test.local: 309802 (hết hạn sau 5 phút)
+[DEV OTP] Mã OTP đăng nhập cho u38@test.local: 892177 (hết hạn sau 5 phút)
+TC-23 Pass - B sửa/xóa dòng giỏ của A đều 404, giỏ A nguyên vẹn
+[DEV OTP] Mã OTP đăng nhập cho u40@test.local: 237256 (hết hạn sau 5 phút)
+TC-24 Pass - Xóa một dòng còn 1; xóa toàn bộ giỏ trống, tạm tính 0
+[DEV OTP] Mã OTP đăng nhập cho u43@test.local: 404311 (hết hạn sau 5 phút)
+TC-25 Pass - Đơn #1 pending, tổng 1.000.000, ship 0, tồn còn 8, giỏ trống
+[DEV OTP] Mã OTP đăng nhập cho u45@test.local: 686628 (hết hạn sau 5 phút)
+TC-26 Pass - Giao nhanh phí 30.000, tổng 530.000
+[DEV OTP] Mã OTP đăng nhập cho u47@test.local: 641614 (hết hạn sau 5 phút)
+TC-27 Pass - Giỏ trống bị 400, không tạo đơn
+[DEV OTP] Mã OTP đăng nhập cho u48@test.local: 531137 (hết hạn sau 5 phút)
+TC-28 Pass - thiếu địa chỉ: HTTP 400 - Vui lòng nhập đầy đủ thông tin giao hàng; phone 9 số: HTTP 400 - Số điện thoại phải gồm đúng 10 chữ số và bắt đầu bằng 0; giỏ giữ nguyên
+[DEV OTP] Mã OTP đăng nhập cho u50@test.local: 837091 (hết hạn sau 5 phút)
+TC-29 Pass - notes 501: HTTP 400 - Ghi chú không hợp lệ hoặc quá dài (tối đa 500 ký tự); shipping lạ: HTTP 400 - Phương thức vận chuyển không hợp lệ; payment lạ: HTTP 400 - Phương thức thanh toán không hợp lệ
+[DEV OTP] Mã OTP đăng nhập cho u52@test.local: 680540 (hết hạn sau 5 phút)
+TC-30 Pass - Đặt hàng bị 400 không đủ hàng, không có đơn dở dang, giỏ giữ nguyên
+[DEV OTP] Mã OTP đăng nhập cho u54@test.local: 792671 (hết hạn sau 5 phút)
+TC-31 Pass - Hàng ngừng bán trong giỏ bị chặn 400, không tạo đơn
+[DEV OTP] Mã OTP đăng nhập cho u56@test.local: 911385 (hết hạn sau 5 phút)
+[DEV OTP] Mã OTP đăng nhập cho u57@test.local: 460152 (hết hạn sau 5 phút)
+TC-32 Pass - A xem được đơn của mình; B xem đơn A bị 403
+[DEV OTP] Mã OTP đăng nhập cho u59@test.local: 126480 (hết hạn sau 5 phút)
+TC-33 Pass - Đơn cancelled, tồn kho hoàn từ 8 về 10
+[DEV OTP] Mã OTP đăng nhập cho u61@test.local: 593623 (hết hạn sau 5 phút)
+[DEV OTP] Mã OTP đăng nhập cho u62@test.local: 816725 (hết hạn sau 5 phút)
+TC-34 Pass - Hủy shipping/delivered bị 400; hủy đơn người khác bị 403
+[DEV OTP] Mã OTP đăng nhập cho u64@test.local: 281650 (hết hạn sau 5 phút)
+[DEV OTP] Mã OTP đăng nhập cho u65@test.local: 480147 (hết hạn sau 5 phút)
+TC-35 Pass - Nhảy cóc 400; COD giao xong thành paid; đơn chuyển khoản chưa trả không được giao (400)
+[DEV OTP] Mã OTP đăng nhập cho u67@test.local: 293877 (hết hạn sau 5 phút)
+TC-36 Pass - Đơn unpaid quá 30 phút tự cancelled + hoàn 2 tồn; đơn pending chờ xác nhận giữ nguyên
+TC-37 Pass - Chỉ mã active trong hạn còn lượt xuất hiện
+[DEV OTP] Mã OTP đăng nhập cho u70@test.local: 845527 (hết hạn sau 5 phút)
+TC-38 Pass - Đúng ngưỡng 500.000: giảm 50.000, còn 450.000
+[DEV OTP] Mã OTP đăng nhập cho u72@test.local: 221555 (hết hạn sau 5 phút)
+TC-39 Pass - tạm tính 499.999: HTTP 400 - Mã WELCOME10 áp dụng cho đơn từ 500.000₫
+[DEV OTP] Mã OTP đăng nhập cho u74@test.local: 293380 (hết hạn sau 5 phút)
+TC-40 Pass - 15% của 2.500.000 bị trần còn 300.000
+[DEV OTP] Mã OTP đăng nhập cho u76@test.local: 627956 (hết hạn sau 5 phút)
+TC-41 Pass - Đúng ngưỡng 1.000.000: giảm 50.000, còn 950.000
+[DEV OTP] Mã OTP đăng nhập cho u78@test.local: 780650 (hết hạn sau 5 phút)
+TC-42 Pass - Mã " welcome10 " được chuẩn hoá và áp dụng
+[DEV OTP] Mã OTP đăng nhập cho u80@test.local: 298984 (hết hạn sau 5 phút)
+TC-43 Pass - Mã không tồn tại 404; mã sai định dạng 400
+[DEV OTP] Mã OTP đăng nhập cho u82@test.local: 825747 (hết hạn sau 5 phút)
+TC-44 Pass - mã đã tắt: HTTP 400 - Mã giảm giá đã bị tắt
+[DEV OTP] Mã OTP đăng nhập cho u84@test.local: 938904 (hết hạn sau 5 phút)
+TC-45 Pass - mã chưa bắt đầu: HTTP 400 - Mã giảm giá chưa đến thời gian áp dụng
+[DEV OTP] Mã OTP đăng nhập cho u86@test.local: 938500 (hết hạn sau 5 phút)
+TC-46 Pass - mã hết hạn: HTTP 400 - Mã giảm giá đã hết hạn
+[DEV OTP] Mã OTP đăng nhập cho u88@test.local: 394729 (hết hạn sau 5 phút)
+TC-47 Pass - hết lượt toàn hệ thống: HTTP 400 - Mã giảm giá đã hết lượt sử dụng
+[DEV OTP] Mã OTP đăng nhập cho u90@test.local: 821029 (hết hạn sau 5 phút)
+TC-48 Pass - dùng lại cùng mã: HTTP 400 - Bạn đã dùng mã giảm giá này rồi
+[DEV OTP] Mã OTP đăng nhập cho u93@test.local: 951125 (hết hạn sau 5 phút)
+TC-49 Fail - giỏ chỉ có hàng ngừng bán kỳ vọng HTTP 400, thực tế 200: {"message":"Áp dụng mã WELCOME10 thành công","coupon":{"id":6,"code":"WELCOME10","description":"Mã kiểm thử","discountType":"percent","discountValue":10,"minSubtotal":500000,"maxDiscount":200000,"usageLimit":0,"usedCount
+[DEV OTP] Mã OTP đăng nhập cho u95@test.local: 715359 (hết hạn sau 5 phút)
+TC-50 Pass - Tổng 450.000, used_count=1, redemption used
+[DEV OTP] Mã OTP đăng nhập cho u97@test.local: 383341 (hết hạn sau 5 phút)
+TC-51 Pass - Hủy đơn hoàn lượt (used_count=0, released), áp lại thành công
+[DEV OTP] Mã OTP đăng nhập cho u100@test.local: 932515 (hết hạn sau 5 phút)
+TC-52 Pass - Admin tạo mã NEW101 201 và thấy trong danh sách
+[DEV OTP] Mã OTP đăng nhập cho u102@test.local: 986690 (hết hạn sau 5 phút)
+TC-53 Pass - trùng mã: HTTP 409 - Mã giảm giá đã tồn tại; percent 91: HTTP 400 - Giảm theo phần trăm tối đa 90%; mã sai định dạng: HTTP 400 - Mã giảm giá gồm 3-30 ký tự chữ, số, - hoặc _
+[DEV OTP] Mã OTP đăng nhập cho u103@test.local: 041587 (hết hạn sau 5 phút)
+TC-54 Pass - Sửa minSubtotal thành 700.000; sửa percent 95 bị 400
+[DEV OTP] Mã OTP đăng nhập cho u105@test.local: 639250 (hết hạn sau 5 phút)
+[DEV OTP] Mã OTP đăng nhập cho u106@test.local: 251297 (hết hạn sau 5 phút)
+TC-55 Pass - Tắt mã validate 400; bật lại validate 200
+[DEV OTP] Mã OTP đăng nhập cho u108@test.local: 052181 (hết hạn sau 5 phút)
+TC-56 Pass - Khách thường 403, chưa đăng nhập 401 với API admin mã giảm giá
+[DEV OTP] Mã OTP đăng nhập cho u109@test.local: 575129 (hết hạn sau 5 phút)
+[DEV OTP] Mã OTP đăng nhập cho u110@test.local: 401856 (hết hạn sau 5 phút)
+TC-57 Pass - Trung bình 4.0, count 2, phân bố đúng, canReview đúng theo khách
+[DEV OTP] Mã OTP đăng nhập cho u113@test.local: 255788 (hết hạn sau 5 phút)
+TC-58 Pass - Đánh giá 201, xuất hiện với nhãn đã mua hàng
+[DEV OTP] Mã OTP đăng nhập cho u116@test.local: 923373 (hết hạn sau 5 phút)
+[DEV OTP] Mã OTP đăng nhập cho u117@test.local: 491196 (hết hạn sau 5 phút)
+TC-59 Pass - Chưa mua và đơn pending đều bị 403
+[DEV OTP] Mã OTP đăng nhập cho u118@test.local: 726023 (hết hạn sau 5 phút)
+TC-60 Pass - rating=0: HTTP 400 - Số sao đánh giá phải từ 1 đến 5; rating=6: HTTP 400 - Số sao đánh giá phải từ 1 đến 5; rating=3.5: HTTP 400 - Số sao đánh giá phải từ 1 đến 5
+[DEV OTP] Mã OTP đăng nhập cho u120@test.local: 436726 (hết hạn sau 5 phút)
+TC-61 Pass - Comment 1000 ký tự được nhận, 1001 bị 400
+[DEV OTP] Mã OTP đăng nhập cho u122@test.local: 478012 (hết hạn sau 5 phút)
+TC-62 Pass - Đánh giá lại cập nhật bản ghi cũ, vẫn đúng 1 đánh giá
+[DEV OTP] Mã OTP đăng nhập cho u124@test.local: 767874 (hết hạn sau 5 phút)
+TC-63 Pass - Xóa thành công, danh sách trống
+[DEV OTP] Mã OTP đăng nhập cho u126@test.local: 161565 (hết hạn sau 5 phút)
+[DEV OTP] Mã OTP đăng nhập cho u127@test.local: 046656 (hết hạn sau 5 phút)
+TC-64 Pass - B nhận 404, đánh giá của A còn nguyên
+[DEV OTP] Mã OTP đăng nhập cho u129@test.local: 786604 (hết hạn sau 5 phút)
+[DEV OTP] Mã OTP đăng nhập cho u130@test.local: 404240 (hết hạn sau 5 phút)
+TC-65 Pass - Khách 403, admin xóa 200, đánh giá biến mất
+[DEV OTP] Mã OTP đăng nhập cho u132@test.local: 280897 (hết hạn sau 5 phút)
+TC-66 Fail - xóa đánh giá cũ khi ngừng bán kỳ vọng HTTP 200, thực tế 404: {"message":"Không tìm thấy sản phẩm"}
+TC-67 Pass - 5 lần GET /api/products: trung bình 3ms, max 5ms (<1000ms)
+TC-68 Pass - Trang chủ 200 chứa AESHOP; /health 200 status ok
+[DEV OTP] Mã OTP đăng nhập cho u139@test.local: 298550 (hết hạn sau 5 phút)
+TC-69 Pass - Yêu cầu thay đổi dữ liệu không CSRF token bị 403; có token xử lý bình thường
+[DEV OTP] Mã OTP đăng nhập cho u141@test.local: 968040 (hết hạn sau 5 phút)
+TC-70 Pass - Cookie phiên có HttpOnly; /me không chứa password/passwordHash
+TC-71 Pass - JSON hỏng 400, API lạ 404, đều dạng JSON không lộ stack trace
+[DEV OTP] Mã OTP đăng nhập cho u142@test.local: 480202 (hết hạn sau 5 phút)
+TC-72 Pass - Khách gọi API admin 403; chèn SQL đăng nhập 401, không có phiên
+{"runLabel":"run1","startedAt":"2026-12-12T13:15:23.967Z","finishedAt":"2026-12-12T13:15:32.842Z","total":72,"pass":69,"fail":3}

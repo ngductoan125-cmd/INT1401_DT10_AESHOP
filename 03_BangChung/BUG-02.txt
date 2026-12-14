@@ -1,0 +1,10 @@
+BUG-02 - bằng chứng từ TC-49
+Ngày: 12/12/2026
+
+Lượt 1 (Fail):
+giỏ chỉ có hàng ngừng bán kỳ vọng HTTP 400, thực tế 200: {"message":"Áp dụng mã WELCOME10 thành công","coupon":{"id":6,"code":"WELCOME10","description":"Mã kiểm thử","discountType":"percent","discountValue":10,"minSubtotal":500000,"maxDiscount":200000,"usageLimit":0,"usedCount
+
+Lượt 2 sau sửa (Pass):
+Giỏ trống bị 400; giỏ chỉ có hàng ngừng bán cũng bị từ chối
+
+Chi tiết: tab 11_BaoCaoLoi và results-run1/run2.json

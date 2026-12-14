@@ -1,0 +1,10 @@
+BUG-03 - bằng chứng từ TC-66
+Ngày: 12/12/2026
+
+Lượt 1 (Fail):
+xóa đánh giá cũ khi ngừng bán kỳ vọng HTTP 200, thực tế 404: {"message":"Không tìm thấy sản phẩm"}
+
+Lượt 2 sau sửa (Pass):
+Tạo mới 404; xóa đánh giá cũ thành công 200
+
+Chi tiết: tab 11_BaoCaoLoi và results-run1/run2.json

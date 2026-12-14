@@ -1,0 +1,19 @@
+SEL-01 Pass - Trang chu hien thi AESHOP va san pham: Title: AESHOP - Trang chủ
+SEL-02 Pass - Danh sach san pham loc theo thuong hieu NIKE: Luoi san pham NIKE hien thi
+SEL-03 Pass - Tim kiem san pham tren header: Tim thay: Nike Dunk Low Retro Đen Trắng
+SEL-04 Pass - Dang ky voi so dien thoai sai bi chan: Bi chan tai form: Please match the requested format.
+SEL-05 Pass - Dang ky hop le chuyen sang trang OTP: Dang ky xong, da sang trang nhap OTP
+SEL-06 Pass - Nhap OTP sai bi tu choi: Mã OTP không đúng, còn 4 lần thử
+SEL-07 Pass - Nhap OTP dung thi dang nhap duoc: Ho so hien thi: Nguyen Selenium
+SEL-08 Pass - Dang nhap sai mat khau bi tu choi: Email/tên đăng nhập hoặc mật khẩu không đúng
+SEL-09 Pass - Dang nhap khach demo bang OTP: Da dang nhap: customer@shoestore.vn
+SEL-10 Pass - Them 2 san pham vao gio tu trang chi tiet: Gio hang co 2 san pham
+SEL-11 Pass - Bat/tat yeu thich san pham: aria-pressed: false -> true
+SEL-12 Pass - Ap ma giam gia khong ton tai bao loi: Mã giảm giá không tồn tại
+SEL-13 Pass - Ap ma WELCOME10 thanh cong, tong tien giam: Áp dụng mã WELCOME10 thành công: giảm 90.000 ₫ | Giam -90.000 ₫ | Tong 900.000 ₫ -> 810.000 ₫
+SEL-14 Pass - Thanh toan voi so dien thoai sai bi chan: Bi chan tai trang thanh toan
+SEL-15 Pass - Dat hang COD thanh cong: Đặt hàng thành công
+SEL-16 Pass - Xem don hang vua dat trong ho so: Đơn hàng #6 | 12/12/2026 · Giao tới: Nguyen Van An - 0901234567
+SEL-17 Pass - Chua nhan hang thi khong co form danh gia: Bạn có thể đánh giá sản phẩm này sau khi đơn hàng chứa sản phẩm đã giao thành công.
+SEL-18 Pass - Admin dang nhap va mo tab ma giam gia: Tab ma giam gia hien thi WELCOME10
+{"startedAt":"2026-12-12T13:40:47.218Z","finishedAt":"2026-12-12T13:41:15.457Z","baseUrl":"http://127.0.0.1:3210","total":18,"pass":18,"fail":0}

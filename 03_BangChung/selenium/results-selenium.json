@@ -1,0 +1,156 @@
+{
+  "summary": {
+    "startedAt": "2026-12-12T13:40:47.218Z",
+    "finishedAt": "2026-12-12T13:41:15.457Z",
+    "baseUrl": "http://127.0.0.1:3210",
+    "total": 18,
+    "pass": 18,
+    "fail": 0
+  },
+  "results": [
+    {
+      "id": "SEL-01",
+      "tc": "TC-68",
+      "title": "Trang chu hien thi AESHOP va san pham",
+      "result": "Pass",
+      "actual": "Title: AESHOP - Trang chủ",
+      "durationMs": 743
+    },
+    {
+      "id": "SEL-02",
+      "tc": "TC-67",
+      "title": "Danh sach san pham loc theo thuong hieu NIKE",
+      "result": "Pass",
+      "actual": "Luoi san pham NIKE hien thi",
+      "durationMs": 255
+    },
+    {
+      "id": "SEL-03",
+      "tc": "TC-67",
+      "title": "Tim kiem san pham tren header",
+      "result": "Pass",
+      "actual": "Tim thay: Nike Dunk Low Retro Đen Trắng",
+      "durationMs": 820
+    },
+    {
+      "id": "SEL-04",
+      "tc": "TC-05",
+      "title": "Dang ky voi so dien thoai sai bi chan",
+      "result": "Pass",
+      "actual": "Bi chan tai form: Please match the requested format.",
+      "durationMs": 2511
+    },
+    {
+      "id": "SEL-05",
+      "tc": "TC-01",
+      "title": "Dang ky hop le chuyen sang trang OTP",
+      "result": "Pass",
+      "actual": "Dang ky xong, da sang trang nhap OTP",
+      "durationMs": 1985
+    },
+    {
+      "id": "SEL-06",
+      "tc": "TC-12",
+      "title": "Nhap OTP sai bi tu choi",
+      "result": "Pass",
+      "actual": "Mã OTP không đúng, còn 4 lần thử",
+      "durationMs": 164
+    },
+    {
+      "id": "SEL-07",
+      "tc": "TC-01",
+      "title": "Nhap OTP dung thi dang nhap duoc",
+      "result": "Pass",
+      "actual": "Ho so hien thi: Nguyen Selenium",
+      "durationMs": 1808
+    },
+    {
+      "id": "SEL-08",
+      "tc": "TC-10",
+      "title": "Dang nhap sai mat khau bi tu choi",
+      "result": "Pass",
+      "actual": "Email/tên đăng nhập hoặc mật khẩu không đúng",
+      "durationMs": 599
+    },
+    {
+      "id": "SEL-09",
+      "tc": "TC-11",
+      "title": "Dang nhap khach demo bang OTP",
+      "result": "Pass",
+      "actual": "Da dang nhap: customer@shoestore.vn",
+      "durationMs": 2110
+    },
+    {
+      "id": "SEL-10",
+      "tc": "TC-17",
+      "title": "Them 2 san pham vao gio tu trang chi tiet",
+      "result": "Pass",
+      "actual": "Gio hang co 2 san pham",
+      "durationMs": 1482
+    },
+    {
+      "id": "SEL-11",
+      "tc": "TC-58",
+      "title": "Bat/tat yeu thich san pham",
+      "result": "Pass",
+      "actual": "aria-pressed: false -> true",
+      "durationMs": 2044
+    },
+    {
+      "id": "SEL-12",
+      "tc": "TC-43",
+      "title": "Ap ma giam gia khong ton tai bao loi",
+      "result": "Pass",
+      "actual": "Mã giảm giá không tồn tại",
+      "durationMs": 559
+    },
+    {
+      "id": "SEL-13",
+      "tc": "TC-38",
+      "title": "Ap ma WELCOME10 thanh cong, tong tien giam",
+      "result": "Pass",
+      "actual": "Áp dụng mã WELCOME10 thành công: giảm 90.000 ₫ | Giam -90.000 ₫ | Tong 900.000 ₫ -> 810.000 ₫",
+      "durationMs": 254
+    },
+    {
+      "id": "SEL-14",
+      "tc": "TC-28",
+      "title": "Thanh toan voi so dien thoai sai bi chan",
+      "result": "Pass",
+      "actual": "Bi chan tai trang thanh toan",
+      "durationMs": 1898
+    },
+    {
+      "id": "SEL-15",
+      "tc": "TC-25",
+      "title": "Dat hang COD thanh cong",
+      "result": "Pass",
+      "actual": "Đặt hàng thành công",
+      "durationMs": 1373
+    },
+    {
+      "id": "SEL-16",
+      "tc": "TC-32",
+      "title": "Xem don hang vua dat trong ho so",
+      "result": "Pass",
+      "actual": "Đơn hàng #6 | 12/12/2026 · Giao tới: Nguyen Van An - 0901234567",
+      "durationMs": 235
+    },
+    {
+      "id": "SEL-17",
+      "tc": "TC-59",
+      "title": "Chua nhan hang thi khong co form danh gia",
+      "result": "Pass",
+      "actual": "Bạn có thể đánh giá sản phẩm này sau khi đơn hàng chứa sản phẩm đã giao thành công.",
+      "durationMs": 2102
+    },
+    {
+      "id": "SEL-18",
+      "tc": "TC-56",
+      "title": "Admin dang nhap va mo tab ma giam gia",
+      "result": "Pass",
+      "actual": "Tab ma giam gia hien thi WELCOME10",
+      "durationMs": 2051
+    }
+  ]
+}
