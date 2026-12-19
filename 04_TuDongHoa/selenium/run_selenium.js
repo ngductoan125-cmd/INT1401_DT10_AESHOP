@@ -60,20 +60,34 @@ async function waitOtp(email) {
 
 let driver;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+async function waitReady(timeout = 15000) {
+  await driver.wait(async () => {
+    try {
+      return await driver.executeScript('return document.readyState') === 'complete';
+    } catch (e) {
+      return false;
+    }
+  }, timeout, 'Trang chua tai xong');
+}
 async function el(id, timeout = 10000) {
   const e = await driver.wait(until.elementLocated(By.id(id)), timeout);
   await driver.wait(until.elementIsVisible(e), timeout).catch(() => {});
   return e;
 }
 async function type(id, value) {
+  await waitReady();
   const e = await el(id); await e.clear(); await e.sendKeys(value); return e;
 }
 async function click(id) {
+  await waitReady();
   const e = await el(id);
   await driver.executeScript('arguments[0].scrollIntoView({block:"center"})', e);
   try { await e.click(); } catch (err) { await driver.executeScript('arguments[0].click()', e); }
 }
-async function textOf(id) { return (await el(id)).getText(); }
+async function textOf(id) {
+  // Khong cho hien thi: alert an (display:none) se lam moi lan doc treo 10 giay.
+  try { return await driver.findElement(By.id(id)).getText(); } catch (e) { return ''; }
+}
 async function waitText(id, needle, timeout = 10000) {
   await driver.wait(async () => (await textOf(id)).includes(needle), timeout,
     `#${id} khong chua "${needle}"`);
@@ -85,6 +99,16 @@ async function waitUrl(needle, timeout = 10000) {
 }
 function assert(cond, msg) { if (!cond) throw new Error(msg); }
 
+async function clearCookies() {
+  // Mot so ban Chrome headless treo o deleteAllCookies; qua 5 giay thi xoa bang CDP.
+  const done = await Promise.race([
+    driver.manage().deleteAllCookies().then(() => true).catch(() => false),
+    sleep(5000).then(() => false),
+  ]);
+  if (!done) {
+    try { await driver.sendDevToolsCommand('Network.clearBrowserCookies'); } catch (e) { /* bo qua */ }
+  }
+}
 const stamp = Date.now().toString().slice(-8);
 const newUser = {
   fullname: 'Nguyen Selenium', username: `sel${stamp}`, email: `sel${stamp}@test.local`,
@@ -93,10 +117,23 @@ const newUser = {
 
 async function loginWithOtp(email, password) {
   await driver.get(`${BASE}/login`);
+  await waitReady();
   await type('email', email); await type('password', password);
-  await click('loginSubmitBtn'); await waitUrl('/otp');
+  otpByEmail.delete(email); // bo OTP cu (vd dang ky) de cho ma moi cua lan dang nhap nay
+  await click('loginSubmitBtn'); await waitUrl('/otp', 15000);
+  await waitReady();
   await type('otpCode', await waitOtp(email));
-  await click('otpSubmitBtn'); await sleep(1200);
+  await click('otpSubmitBtn');
+  await driver.wait(async () => {
+    const url = await driver.getCurrentUrl();
+    if (!url.includes('/otp')) return true;
+    const alert = await textOf('otpAlert').catch(() => '');
+    if (/không đúng|hết hạn|quá nhiều|thất bại/i.test(alert)) {
+      throw new Error(`OTP bi tu choi: ${alert.trim()}`);
+    }
+    return false;
+  }, 15000, 'Dang nhap OTP chua chuyen trang');
+  await waitReady();
 }
 
 // [id, TC lien quan, ten ca, ham chay]
@@ -155,13 +192,15 @@ const CASES = [
 }],
 ['SEL-07', 'TC-01', 'Nhap OTP dung thi dang nhap duoc', async () => {
   await type('otpCode', await waitOtp(newUser.email));
-  await click('otpSubmitBtn'); await sleep(1500);
+  await click('otpSubmitBtn');
+  await driver.wait(async () => !(await driver.getCurrentUrl()).includes('/otp'),
+    15000, 'OTP dung nhung chua chuyen trang');
   await driver.get(`${BASE}/profile`);
   const name = await waitText('userName', newUser.fullname);
   return `Ho so hien thi: ${name.trim()}`;
 }],
 ['SEL-08', 'TC-10', 'Dang nhap sai mat khau bi tu choi', async () => {
-  await driver.manage().deleteAllCookies();
+  await clearCookies();
   await driver.get(`${BASE}/login`);
   await type('email', 'customer@shoestore.vn'); await type('password', 'SaiMatKhau1');
   await click('loginSubmitBtn');
@@ -189,7 +228,10 @@ const CASES = [
 ['SEL-11', 'TC-58', 'Bat/tat yeu thich san pham', async () => {
   const btn = await el('wishlistBtn');
   const before = await btn.getAttribute('aria-pressed');
-  await click('wishlistBtn'); await sleep(900);
+  await click('wishlistBtn');
+  await driver.wait(async () =>
+    (await (await el('wishlistBtn')).getAttribute('aria-pressed')) !== before,
+    10000, 'Trang thai yeu thich khong doi').catch(() => {});
   const after = await (await el('wishlistBtn')).getAttribute('aria-pressed');
   assert(before !== after, `Trang thai yeu thich khong doi (${before} -> ${after})`);
   return `aria-pressed: ${before} -> ${after}`;
@@ -241,14 +283,14 @@ const CASES = [
 }],
 ['SEL-17', 'TC-59', 'Chua nhan hang thi khong co form danh gia', async () => {
   // Tai khoan moi dang ky o SEL-05 chua co don da giao nao.
-  await driver.manage().deleteAllCookies();
+  await clearCookies();
   await loginWithOtp(newUser.email, newUser.password);
   await driver.get(`${BASE}/products/prod1`);
   const hint = await waitText('reviewFormContainer', 'sau khi đơn hàng');
   return hint.trim();
 }],
 ['SEL-18', 'TC-56', 'Admin dang nhap va mo tab ma giam gia', async () => {
-  await driver.manage().deleteAllCookies();
+  await clearCookies();
   await loginWithOtp('admin@shoestore.vn', 'Admin@123');
   await waitUrl('/admin');
   const tab = await driver.findElement(By.css('a[data-tab="couponsTab"]'));
@@ -268,9 +310,10 @@ const CASES = [
     options.addArguments('--no-sandbox', '--disable-dev-shm-usage', '--window-size=1400,1000');
     if (process.env.CHROME_BIN) options.setChromeBinaryPath(process.env.CHROME_BIN);
     driver = await new Builder().forBrowser('chrome').setChromeOptions(options).build();
-    await driver.manage().setTimeouts({ implicit: 3000, pageLoad: 30000 });
+    await driver.manage().setTimeouts({ implicit: 3000, pageLoad: 30000, script: 10000 });
     for (const [id, tc, title, fn] of CASES) {
       const t0 = Date.now();
+      console.log(`${id} dang chay - ${title}`);
       try {
         const actual = await fn();
         results.push({ id, tc, title, result: 'Pass', actual, durationMs: Date.now() - t0 });

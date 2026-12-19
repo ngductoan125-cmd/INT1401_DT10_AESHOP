@@ -1,0 +1,143 @@
+{
+  "summary": {
+    "startedAt": "2026-12-19T08:00:00.177Z",
+    "finishedAt": "2026-12-19T08:00:00.898Z",
+    "total": 12,
+    "pass": 12,
+    "fail": 0
+  },
+  "results": [
+    {
+      "id": "TC-73",
+      "yc": "YC-37",
+      "title": "Tìm kiếm theo một phần tên, không phân biệt hoa thường",
+      "type": "Functional",
+      "priority": "High",
+      "owner": "TV1 Nguyễn Tất Cường",
+      "result": "Pass",
+      "actual": "Tìm q='kiểmthử73' trả HTTP 200, chứa p1 (Giày Chạy Bộ KiểmThử73)",
+      "durationMs": 37
+    },
+    {
+      "id": "TC-74",
+      "yc": "YC-37",
+      "title": "Tìm kiếm không có kết quả trả danh sách rỗng",
+      "type": "Functional",
+      "priority": "Medium",
+      "owner": "TV1 Nguyễn Tất Cường",
+      "result": "Pass",
+      "actual": "Tìm từ khoá lạ trả HTTP 200, products=[]",
+      "durationMs": 7
+    },
+    {
+      "id": "TC-75",
+      "yc": "YC-38",
+      "title": "Lọc theo hãng chỉ trả sản phẩm của hãng đó",
+      "type": "Functional",
+      "priority": "High",
+      "owner": "TV1 Nguyễn Tất Cường",
+      "result": "Pass",
+      "actual": "Lọc brand=brand75a chỉ còn p2 (BRAND75A), loại p3 (BRAND75B)",
+      "durationMs": 5
+    },
+    {
+      "id": "TC-76",
+      "yc": "YC-38",
+      "title": "Lọc theo size còn hàng và khoảng giá tại biên",
+      "type": "Functional",
+      "priority": "High",
+      "owner": "TV2 Lê Anh Đức",
+      "result": "Pass",
+      "actual": "Lọc size=43 giá đúng 500.000đ chỉ còn p4; loại hết hàng p5 và ngoài giá p6",
+      "durationMs": 5
+    },
+    {
+      "id": "TC-77",
+      "yc": "YC-39",
+      "title": "Sắp xếp giá tăng dần và giảm dần",
+      "type": "Functional",
+      "priority": "Medium",
+      "owner": "TV2 Lê Anh Đức",
+      "result": "Pass",
+      "actual": "price-asc: 400000, 600000, 800000; price-desc: 800000, 600000, 400000",
+      "durationMs": 9
+    },
+    {
+      "id": "TC-78",
+      "yc": "YC-39",
+      "title": "Tham số sắp xếp/lọc sai bị từ chối HTTP 400",
+      "type": "Functional",
+      "priority": "Medium",
+      "owner": "TV2 Lê Anh Đức",
+      "result": "Pass",
+      "actual": "4 tham số sai đều HTTP 400: sort must be price-asc, price-desc, or newest | minPrice must not exceed maxPrice | size must be a positive integer | search keyword is too long",
+      "durationMs": 14
+    },
+    {
+      "id": "TC-79",
+      "yc": "YC-40",
+      "title": "Xem chi tiết sản phẩm đang bán kèm biến thể",
+      "type": "Functional",
+      "priority": "High",
+      "owner": "TV3 Nguyễn Đức Toàn",
+      "result": "Pass",
+      "actual": "Chi tiết p10: 2 variants, sizes=[41,42], totalStock=10",
+      "durationMs": 5
+    },
+    {
+      "id": "TC-80",
+      "yc": "YC-40",
+      "title": "Sản phẩm ngừng bán và id không tồn tại trả 404, không hiện ở danh sách",
+      "type": "Functional",
+      "priority": "High",
+      "owner": "TV3 Nguyễn Đức Toàn",
+      "result": "Pass",
+      "actual": "Chi tiết ngừng bán p11 404, id lạ 404, danh sách TESTCAT80 rỗng",
+      "durationMs": 9
+    },
+    {
+      "id": "TC-81",
+      "yc": "YC-41",
+      "title": "Thêm sản phẩm vào yêu thích và xem danh sách",
+      "type": "Functional",
+      "priority": "High",
+      "owner": "TV3 Nguyễn Đức Toàn",
+      "result": "Pass",
+      "actual": "Thêm p13 HTTP 201 count=1; danh sách count=1 chứa đúng sản phẩm",
+      "durationMs": 148
+    },
+    {
+      "id": "TC-82",
+      "yc": "YC-41",
+      "title": "Thêm trùng không tạo đôi, toggle bỏ rồi thêm lại",
+      "type": "Functional",
+      "priority": "Medium",
+      "owner": "TV4 Nguyễn Hữu Huy",
+      "result": "Pass",
+      "actual": "Thêm 201, trùng 200 created=false count=1, toggle bỏ count=0, toggle lại count=1",
+      "durationMs": 121
+    },
+    {
+      "id": "TC-83",
+      "yc": "YC-41",
+      "title": "Bỏ khỏi yêu thích và bỏ lại lần nữa vẫn an toàn",
+      "type": "Functional",
+      "priority": "Medium",
+      "owner": "TV4 Nguyễn Hữu Huy",
+      "result": "Pass",
+      "actual": "DELETE 2 lần đều HTTP 200 count=0; danh sách cuối rỗng",
+      "durationMs": 130
+    },
+    {
+      "id": "TC-84",
+      "yc": "YC-42",
+      "title": "Chưa đăng nhập bị chặn, thêm hàng ngừng bán 404, khách khác không thấy",
+      "type": "Security",
+      "priority": "High",
+      "owner": "TV4 Nguyễn Hữu Huy",
+      "result": "Pass",
+      "actual": "Chưa đăng nhập 401, thêm ngừng bán 404, khách B count=0 không thấy mục của A",
+      "durationMs": 230
+    }
+  ]
+}
