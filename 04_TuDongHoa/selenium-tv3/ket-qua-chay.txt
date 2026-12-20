@@ -1,0 +1,12 @@
+Ket qua chay that phia Muse (20/12/2026)
+========================================
+Lenh: pytest --html=report.html --self-contained-html
+Lan 1 (sau khi sua gioi han dang ky): 15 passed in 95.33s
+Lan 2:                                 15 passed in 89.84s
+Anh tung ca: screenshots/TV3-01.png .. TV3-15.png
+Bao cao HTML: report.html
+
+Luu y: lan chay dau tien 11 passed / 4 failed vi dang ky tai khoan moi
+cho 15 ca tren cung mot server cham gioi han dang ky 10 lan/15 phut
+theo IP cua AESHOP. Da sua bang cach khoi dong lai server + DB tam
+cho tung ca, sau do 15/15 hai lan lien tiep.
